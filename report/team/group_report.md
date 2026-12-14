@@ -12,7 +12,7 @@ Nhật ký có 13 lượt, gồm 2 ở 01, 9 ở 03 và 2 ở 04. Tổng còn 17
 
 Long xác nhận track 2 đảo hướng ở F6–9 rồi đổi lại ở F10 và hai ID 4–6 đổi xe tại F12. P4 xác nhận track 5 của 04 có cuboid dài 9,50 m, và track 90 không có xe trên cam01, 0 điểm LiDAR. Đã cập nhật checked/correct cho yaw_flip, implied_speed track 4, id_swap, size_plausible và no_support.
 
-Riêng implied_speed track 6 vẫn để trống trạng thái vì nhật ký dùng track chính 4. Finding ghi rõ cả hai ID, cần P2/P4 đối soát liên kết bằng chứng. Không tính đây là sự kiện mới hoặc tạo lượt mở mới.
+implied_speed track 6 đã được xác nhận từ quan sát Long về cả hai ID. review_links.csv liên kết track 6 vào đúng lượt cam03 F12, track chính 4. Công cụ kiểm tra xác thực lượt gốc và đúng luật, không tăng quỹ.
 
 ## Cam05 còn nghi vấn
 
@@ -30,7 +30,7 @@ Track 2 cần sửa yaw F6–9. Cặp 4–6 cần khôi phục ID liên tục t�
 
 Chưa có sequence 05 hoặc tag lock-d27. P2 chỉ chạy một lần sau khóa. Slide 4 giữ trạng thái chưa kiểm, không công bố recall khi thiếu nhãn chuẩn.
 
-P1 đã gửi xác minh trực quan 01 cam03 F10 track 4 và cam01 F12 track 3. Nhật ký giữ đúng hai lượt này, cả hai cờ 01 đã cập nhật checked=yes, correct=yes theo xác nhận trực tiếp của P1. P2/P4 cần giải quyết cờ track 6 và cam05, đối soát precision theo đúng/đã xem, thống nhất QC và nhật ký trước khóa.
+P1 đã gửi xác minh trực quan 01 cam03 F10 track 4 và cam01 F12 track 3. Nhật ký giữ đúng hai lượt này, cả hai cờ 01 đã cập nhật checked=yes, correct=yes theo xác nhận trực tiếp của P1. P2/P4 cần rà liên kết track 6 và giải quyết cam05, đối soát precision theo đúng/đã xem, thống nhất QC và nhật ký trước khóa.
 
 ## Trình bày và kiểm chứng
 
@@ -40,4 +40,4 @@ AI hỗ trợ mã, số liệu, tài liệu và đã mở lại cam05 F0/F9 theo
 
 Xem p3_evidence.md và p3_p2_handoff.md cho lịch sử và chi tiết. Trạng thái hiện tại trong báo cáo này được ưu tiên so với các bản nháp trước.
 
-P1 xác nhận cuboid vẫn ôm điểm LiDAR khi cả xe đỗ và xe chạy lệch trên cam03, ủng hộ calibration SNS. Với track 3, cụm điểm không đổi nhưng hộp dài từ 4,35 lên 5,44 m, xác nhận lỗi nhãn LBL. Hiện 7/9 dòng cờ được ghi yes/yes; moving_only và implied_speed track 6 còn chờ đối soát.
+P1 xác nhận cuboid vẫn ôm điểm LiDAR khi cả xe đỗ và xe chạy lệch trên cam03, ủng hộ calibration SNS. Với track 3, cụm điểm không đổi nhưng hộp dài từ 4,35 lên 5,44 m, xác nhận lỗi nhãn LBL. Hiện 8/9 dòng cờ được ghi yes/yes; moving_only còn chờ xác nhận thêm.

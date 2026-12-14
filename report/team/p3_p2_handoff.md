@@ -63,3 +63,7 @@ Nhật ký hiện có **11/30 lượt**, sequence 03 dùng **9/10**, sequence 04
 ## Cập nhật sau tích hợp
 
 Nhánh review đã tích hợp main và P2. Đã cập nhật 5 dòng cờ thành yes/yes từ quan sát Long và P4. Còn calib_step, size_drift, moving_only và implied_speed track 6 chờ đối soát. Ngưỡng P1 được giữ, bổ sung tham số hai luật P2. Bộ test pass, checkpoint flags còn báo track 2 vượt một lượt. Báo cáo nhóm được viết lại theo trạng thái hiện tại. Chưa khóa tag và chưa chạy 05.
+
+## Trạng thái mới nhất
+
+13 lượt, còn 17. 8/9 cờ yes/yes. Liên kết bằng chứng track 6 tại review_links.csv đã được công cụ kiểm tra hỗ trợ, không tạo lượt mới. Chỉ còn moving_only chưa xác nhận. Các đề xuất chờ track 6 ở phần lịch sử phía trên đã được xử lý. Kết quả bộ test và kiểm tra được ghi trong report/team/p3_status.md.

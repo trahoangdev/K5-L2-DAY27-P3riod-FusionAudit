@@ -35,7 +35,7 @@ slide(2,'P2','Sequence 03 • Bằng chứng từ Long',[
 ('Yaw   /   track 2','Đảo đầu ở frame 6–9. Đến frame 10 đổi trở lại.'),
 ('ID   /   track 4 và 6','Long xác nhận hai ID đổi xe tại frame 12.'),
 ('04   /   P4 xác nhận','Track 5 dài 9,50 m. Track 90 không có xe, 0 điểm.')],
-'11 lượt đã ghi. Track 2 vượt một lượt so với giới hạn.',
+'13 lượt. Đã xác nhận 8/9 cờ; track 2 vượt giới hạn một lượt.',
 'report/team/p3_evidence.md   /   Quan sát do Long báo từ Job 17')
 slide(3,'P4','Xe đỗ giúp phân biệt hai kiểu lệch',[
 ('01   /   cam03   /   8–19','Xe đỗ 18,7 px     •     Xe chạy 20,5 px'),

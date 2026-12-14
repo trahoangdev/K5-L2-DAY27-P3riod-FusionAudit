@@ -36,6 +36,18 @@ def review(out):
         seen.add(key)
         usable.append(visit)
 
+    # A secondary track may be confirmed in an existing image without a new visit.
+    links_path = out / "review_links.csv"
+    linked_visits = []
+    if links_path.exists():
+        for link in rows(links_path):
+            base = [v for v in usable if all(v[k] == link[k] for k in ("seq", "frame", "cam"))
+                    and v["track_id"] == link["primary_track_id"]]
+            if len(base) != 1 or not link["track_id"].strip() or not link["finding"].strip():
+                issues.append("review_links.csv: liên kết thiếu lượt gốc hoặc bằng chứng.")
+                continue
+            linked_visits.append(dict(base[0], track_id=link["track_id"], rule=link["rule"]))
+
     total, checked, correct = Counter(), Counter(), Counter()
     for n in range(1, 5):
         path = out / f"flags_{n:02}.csv"
@@ -53,7 +65,8 @@ def review(out):
             if flag["correct"] not in ("yes", "no"):
                 issues.append(f"{where} thiếu kết luận yes/no.")
                 continue
-            if not any(matches(flag, v) for v in usable):
+            if not any(matches(flag, v) for v in usable) and not any(
+                    flag["rule"] == v["rule"] and matches(flag, v) for v in linked_visits):
                 issues.append(f"{where} chưa có lượt khớp camera/track và đoạn frame.")
                 continue
             checked[rule] += 1
