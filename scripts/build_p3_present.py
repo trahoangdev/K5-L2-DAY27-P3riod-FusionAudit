@@ -29,7 +29,7 @@ slide(1,'P1','Ngưỡng nào tách được dấu hiệu bất thường?',[
 ('0,5°  •  cố định','Giới hạn của lô tương ứng khoảng 9 px khi fx = 1.000 px.'),
 ('120°  •  thử nghiệm','Ở seq03, track 2 nhảy 180°. Chín track còn lại đều 0°.'),
 ('6 px  •  thử nghiệm','Cam05 có chênh lệch 9,7 px trong 10 frame liên tiếp.')],
-'P1 cần đối chiếu cả bốn sequence trước khi khóa ngưỡng.',
+'Đã tích hợp ngưỡng P1 và tham số nhánh B từ P2, chờ khóa.',
 'templates/thresholds.yaml   /   track_health_03.csv, dòng 2–11   /   moving_only, frame 0–9')
 slide(2,'P2','Sequence 03 • Bằng chứng từ Long',[
 ('Yaw   /   track 2','Đảo đầu ở frame 6–9. Đến frame 10 đổi trở lại.'),
@@ -53,6 +53,6 @@ slide(5,'P3 + P4','Điều kiện để ra quyết định bàn giao',[
 ('Release','Số đo đạt ngưỡng và lượt xem xác nhận không có lỗi.'),
 ('Hold','Thiếu bằng chứng. Ghi rõ camera, frame và phép kiểm còn thiếu.'),
 ('Rework','Xác nhận lỗi, khoanh vùng ảnh hưởng và nêu cách kiểm lại.')],
-'Cam05 giữ nghi vấn. P4 xác nhận hai cờ 04, cần chốt nguyên nhân.',
+'P4 ghi Rework cam05. P3 còn nghi vấn, cần thống nhất bằng chứng.',
 'README.md   /   CHECKPOINTS.md   /   quyết định cuối chờ qc6.csv và decision.md')
 c.save()

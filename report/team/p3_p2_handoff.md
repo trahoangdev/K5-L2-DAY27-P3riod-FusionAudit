@@ -59,3 +59,7 @@ Quốc Anh cung cấp hai lượt đã xem ở sequence 04, cam01. Đã thêm ng
 P4 cần chọn mã nguyên nhân cuối cho track 90 khi làm qc6.csv. Mô tả MDL/LBL hiện giữ đúng nguồn, chưa chứng minh box do mô hình hay người gán nhãn tạo ra. P2 có thể đối soát hai dòng này để cập nhật checked/correct cho hai cờ 04.
 
 Nhật ký hiện có **11/30 lượt**, sequence 03 dùng **9/10**, sequence 04 dùng **2/10**, còn **19 lượt toàn nhóm**. Track 2 vẫn dùng 4 lượt, vượt giới hạn một lượt. Các con số 9/30 ở phần ghi nhận trước chỉ phản ánh thời điểm trước khi nhận kết quả P4.
+
+## Cập nhật sau tích hợp
+
+Nhánh review đã tích hợp main và P2. Đã cập nhật 5 dòng cờ thành yes/yes từ quan sát Long và P4. Còn calib_step, size_drift, moving_only và implied_speed track 6 chờ đối soát. Ngưỡng P1 được giữ, bổ sung tham số hai luật P2. Bộ test pass, checkpoint flags còn báo track 2 vượt một lượt. Báo cáo nhóm được viết lại theo trạng thái hiện tại. Chưa khóa tag và chưa chạy 05.
