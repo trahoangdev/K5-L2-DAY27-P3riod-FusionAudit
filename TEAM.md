@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): P3riod
+- Lớp / Level: L2
+- Nhánh thực hiện: B (chốt lại ở phút 15 / phút 40)
+- Repo nhóm: `K5-L2-DAY27-P3riod-FusionAudit`
 
 ## Thành viên
 
@@ -13,10 +13,10 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+|   1 | Hoàng Quốc Chung | 2A202604039 | hoangquocchung2003@gmail.com | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố; máy CVAT `sequence_01`) |
+|   2 | Hoàng Trọng Trà | 2A202603342 | trahoangdev@gmail.com | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, Git/tag `lock-d27`, giữ tên tệp; máy CVAT `sequence_02` + `sequence_05`) |
+|   3 | Đỗ Tuần Long | 2A202604066 | itslongforwork@gmail.com | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối giữ giờ & 5 slide; máy CVAT `sequence_03`) |
+|   4 | Dương Quốc Anh | 2A202603286 | qanhanh06@gmail.com | P4 | Trưởng QC (`check_report.md`, `qc6.csv`, `decision.md`, kiểm mỗi nhận định có một con số; máy CVAT `sequence_04`) |
 
 *(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
 
