@@ -19,7 +19,33 @@ python ket-qua/tinh-nang/fusion_triage.py
 Start-Process local/triage/index.html
 ```
 
-Mở [bảng số liệu](camera_medians.csv) nếu cần đối chiếu. Để demo, chọn seq01 cam03 F08 rồi seq03 cam05 F03. So sánh hai nhóm xe và xem frame ưu tiên dưới mỗi bảng.
+Trang `local/triage/index.html` mở được ngoại tuyến. Đầu trang hiển thị hai frame liền kề ở đầu mỗi đoạn có cờ. Nếu đoạn bắt đầu ở F00, công cụ lấy frame cuối và frame kế tiếp. Chọn số frame để xem cỡ mẫu ở đúng ô trên lưới. [Bảng số liệu](camera_medians.csv) tổng hợp theo camera trên cả sequence.
+
+## So sánh với bản cũ của nhóm
+
+Phép thử trên trình duyệt dùng cùng dữ liệu seq01–04. Mục tiêu là đọc hai trung vị cho từng frame ở hai phía của mỗi mốc thay đổi. Với [lưới cũ tại cac66da](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/cac66da/ket-qua/tinh-nang/triage.html), mỗi lần chọn một ô hiện một cặp số. Bản mới đặt các cặp cạnh nhau ngay khi mở trang.
+
+| Mốc cần kiểm tra | Đỗ / chạy trước mốc (px) | Đỗ / chạy sau mốc (px) | Số ô phải chọn trước | Số ô phải chọn sau |
+| --- | ---: | ---: | ---: | ---: |
+| Seq01 cam03 F07 → F08 | 1,46 / 3,49 | 19,09 / 22,17 | 2 | 0 |
+| Seq03 cam05 F09 → F10 | 1,74 / 9,42 | 2,17 / 6,25 | 2 | 0 |
+| **Hai mốc, 4 frame, 8 trung vị** | | | **4** | **0** |
+
+Seq02 và seq04 không có đoạn cờ camera nên không phát sinh cặp so sánh. Đối chiếu 240/240 ô cho cùng số liệu và cỡ mẫu ở cả hai phiên bản. Số ô cần chọn chỉ đo thao tác trên lưới. Không tính lượt xem ảnh CVAT đã tiết kiệm từ phép thử này.
+
+## Kịch bản trình diễn của Trà trong 110 giây
+
+Mở [slide 6 bổ sung](tinh-nang/slide-06.pdf) sau năm trang của [bài chính](present.pdf). Chuẩn bị sẵn trang HTML theo hai lệnh trên.
+
+| Thời gian | Thao tác và nội dung trình bày |
+| --- | --- |
+| 0–20 giây | Chỉ vào cam03 của seq01. Từ F08, cả hai nhóm xe lệch hơn 19 px. Cần phân biệt lỗi camera với lỗi chỉ ảnh hưởng xe chạy. |
+| 20–50 giây | Chuyển sang trang HTML. So F07 với F08, rồi chọn F08. Mỗi nhóm có 4 mẫu. Cả hai cùng lệch nên kiểm tra hiệu chuẩn trước. |
+| 50–75 giây | Chọn F10 của seq03 cam05. Chênh lệch chạy trừ đỗ giảm từ 7,67 xuống 4,09 px, dưới mức 6 px. Chỉ riêng độ lệch 6,25 px của xe chạy chưa đủ để kéo dài cờ. |
+| 75–95 giây | Trở lại slide 6. Để đọc đủ 8 trung vị, trước đây phải chọn 4 ô. Giờ 2 bảng hiển thị sẵn các số này. |
+| 95–110 giây | Nêu giới hạn. Ghép nhầm detection có thể làm sai kết quả. Nhóm đề xuất CVAT hiển thị cặp frame và cỡ mẫu ngay bên cạnh job để người kiểm tra đối chiếu. |
+
+Chênh lệch được tính trước khi làm tròn hai trung vị. Nếu thiếu nhóm đối chứng, bảng hiện dấu “—”. Nếu không có frame kế bên, công cụ không tạo cặp so sánh.
 
 ## Đo phạm vi cần xem xét
 

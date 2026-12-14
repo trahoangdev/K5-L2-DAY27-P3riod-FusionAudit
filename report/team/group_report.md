@@ -50,4 +50,4 @@ Với seq05, [ba cờ trước khóa](../../ket-qua/flags_holdout.csv) gồm 0,7
 
 ## 6. Công cụ và kiểm chứng
 
-[Công cụ chọn frame](../../ket-qua/cvat_features.md) thu hẹp danh sách ban đầu từ 22 ô camera × frame có cờ xuống 2 ô đề xuất. Chưa đo số lượt tiết kiệm thực tế. Nhóm dùng Codex hỗ trợ mã và tổng hợp số liệu, kiểm tra bằng dữ liệu giả, đối chiếu tọa độ và nhật ký do người xem CVAT cung cấp.
+[Công cụ chọn frame](../../ket-qua/cvat_features.md) đề xuất 2 ô trong 22 ô camera × frame có cờ. Khi đọc 8 trung vị ở hai mốc, bản cũ cần chọn 4 ô, bản mới hiển thị sẵn cả 8 giá trị. [Slide 6 bổ sung](../../ket-qua/tinh-nang/slide-06.pdf) trình bày phép đo này. Chưa đo số lượt xem ảnh CVAT tiết kiệm được. Nhóm dùng Codex hỗ trợ mã và tổng hợp số liệu, kiểm tra bằng dữ liệu giả, đối chiếu tọa độ và nhật ký do người xem CVAT cung cấp.

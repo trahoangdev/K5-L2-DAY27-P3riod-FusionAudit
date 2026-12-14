@@ -41,6 +41,32 @@ def cell(rows, limit, gap_limit):
     return "ok", "·", info
 
 
+def boundary_pair(frames, start, end):
+    """Compare entry into a flagged run, or its exit if it starts at frame zero."""
+    if start - 1 in frames and start in frames:
+        return start - 1, start
+    if end in frames and end + 1 in frames:
+        return end, end + 1
+    return ()
+
+
+def comparison(seq, cam, flag, frames, indexed):
+    pair = boundary_pair(frames, flag["frame_from"], flag["frame_to"])
+    if not pair:
+        return ""
+    title = "Nghi lệch đồng bộ" if flag["kind"] == "sync" else "Nghi lệch hiệu chuẩn"
+    items = []
+    for i in pair:
+        parked, moving = map(middle, split_groups(indexed[cam, i]))
+        gap = moving - parked if parked is not None and moving is not None else None
+        items.append(f'<tr><th scope="row"><a href="#{seq}-{cam}-{i}">F{i:02}</a></th>'
+                     f'<td>{number(parked)}</td><td>{number(moving)}</td>'
+                     f'<td>{number(gap)}</td></tr>')
+    return (f'<article><h3>Seq{seq[-2:]} · {cam} <span>{title}</span></h3>'
+            f'<table><thead><tr><th>Frame</th><th>Đỗ</th><th>Chạy</th><th>Chạy − đỗ</th></tr>'
+            f'</thead><tbody>{"".join(items)}</tbody></table></article>')
+
+
 def summarize(ctx, writer):
     th = ctx["th"]
     seq = ctx["seq"]
@@ -52,7 +78,7 @@ def summarize(ctx, writer):
     frames = [row["frame"] for row in ctx["labels"]]
     header = "".join(f"<span>{i:02}</span>" for i in frames)
     grid = [f'<div class="line head"><b>Camera</b>{header}<b>Đỗ / Chạy · px</b></div>']
-    candidates = []
+    candidates, comparisons = [], []
     for cam, intrinsic in ctx["calib"]["intrinsic"].items():
         limit = intrinsic[0][0] * math.tan(math.radians(th["calib_deg"]))
         groups = split_groups([r for r in ctx["residuals"] if r["cam"] == cam])
@@ -62,11 +88,13 @@ def summarize(ctx, writer):
         for i in frames:
             state, symbol, info = cell(indexed[cam, i], limit, th["moving_px"])
             detail = f"{seq} · {cam} · Frame {i:02} | {info}"
-            cells.append(f'<button class="{state}" title="{detail}" aria-label="{detail}">{symbol}</button>')
+            cells.append(f'<button id="{seq}-{cam}-{i}" class="{state}" title="{detail}" '
+                         f'aria-label="{detail}">{symbol}</button>')
         grid.append(f'<div class="line"><b>{cam}</b>{"".join(cells)}<b>{number(a)} / {number(b)}</b></div>')
         for flag in flags:
             if flag["cam"] != cam:
                 continue
+            comparisons.append(comparison(seq, cam, flag, frames, indexed))
             start, end = flag["frame_from"], flag["frame_to"]
             choices = []
             for i in range(start, end + 1):
@@ -93,23 +121,28 @@ def summarize(ctx, writer):
         cards = "<li>Không có cờ camera kéo dài. Kiểm thêm cờ theo track trong CSV.</li>"
     elif len(candidates) < len(flags):
         cards += "<li>Có cờ thiếu nhóm đối chứng. Xem CSV trước khi chọn frame.</li>"
-    return f"""<section><h2>Sequence {seq[-2:]} <small>{count}/{total} ô đề xuất</small></h2>
+    section = f"""<section><h2>Sequence {seq[-2:]} <small>{count}/{total} ô đề xuất</small></h2>
     <div class="scroll"><div style="--n:{len(frames)}">{"".join(grid)}</div></div><ul>{cards}</ul></section>"""
+    return section, "".join(comparisons)
 
 
 def main():
     th = {**DEFAULTS, **yaml.safe_load((OUT / "thresholds.yaml").read_text(encoding="utf-8"))}
-    parts = []
+    parts, comparisons = [], []
     with (OUT / "camera_medians.csv").open("w", newline="", encoding="utf-8") as output:
         writer = csv.writer(output)
         writer.writerow(["seq", "cam", "parked_n", "parked_median_px", "moving_n", "moving_median_px"])
         for n in range(1, 5):
             ctx = load_context(ROOT / "data" / f"sequence_{n:02}", th)
-            parts.append(summarize(ctx, writer))
+            section, pairs = summarize(ctx, writer)
+            parts.append(section)
+            comparisons.append(pairs)
     template = Path(__file__).with_name("triage.html").read_text(encoding="utf-8")
     page = ROOT / "local" / "triage" / "index.html"
     page.parent.mkdir(parents=True, exist_ok=True)
-    page.write_text(template.replace("<!--SEQUENCES-->", "".join(parts)), encoding="utf-8")
+    pairs = "".join(comparisons) or "<p>Không có cặp frame liền kề ở biên cờ camera.</p>"
+    page.write_text(template.replace("<!--SEQUENCES-->", "".join(parts))
+                    .replace("<!--PAIRS-->", pairs), encoding="utf-8")
     print(page)
 
 
