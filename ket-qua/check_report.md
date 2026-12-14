@@ -13,7 +13,9 @@
 | `yaw_flip` *(trong `size_drift`)* | `sequence_03` | 1 | 1 | 1 | 0 | `1/1` | `track 2` frame `6–9`, lật hướng `180.0 deg` (`LBL`) |
 | `implied_speed` | `sequence_03` | 2 | 2 | 2 | 0 | `2/2` | `track 4` và `track 6` tại frame `11→12` cùng báo `84 m/s`; tọa độ & kích thước tráo hẳn cho nhau (ID swap, `LBL`) |
 | `no_support` | `sequence_04` | 1 | 1 | 1 | 0 | `1/1` | `track 90` frame `4–11`, `0` điểm LiDAR (`< 10 pts`) và không có detection 2D khớp — box ma (`MDL`/`LBL`) |
-| **Tổng cộng** | **`sequence_01..04`** | **8** | **8** | **8** | **0** | **`8/8`** | Mỗi luật đều có `< 3` cờ nên đã kiểm tra toàn bộ `8/8` cờ |
+| `ground_offset` *(Nhánh B)* | `sequence_01..04` | 0 | 0 | — | — | — | Không có đáy hộp lệch cùng phía quá `0.30 m` trong 3 frame liên tiếp |
+| `id_swap` *(Nhánh B)* | `sequence_03` | 1 | 1 | 1 | 0 | `1/1` | `track 4` & `6` tại `f11→12`, ghép chéo hai tâm sai lệch chỉ `0.099 m` & `0.061 m`, khớp hoàn toàn L/W/H (`LBL`) |
+| **Tổng cộng** | **`sequence_01..04`** | **9** | **9** | **9** | **0** | **`9/9`** | **`9/9` dòng cờ (`7` sự kiện) đã xác nhận đúng qua `13/30` lượt CVAT (`audit_log.csv`); `0` cờ sai đã quan sát** |
 
 *(Lưu ý: phần xác nhận trực quan bằng mắt trên CVAT cho các máy `seq01..03` đồng bộ tiếp với nhật ký `ket-qua/audit_log.csv` của `P3`; kết quả trên dựa trên đối chiếu định lượng 3D LiDAR + 2D detection + hình chiếu cuboid của từng track/camera.)*
 

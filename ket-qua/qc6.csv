@@ -5,9 +5,9 @@ sequence_01,cam05,,khong,1,0,LBL,Rework,Sua chieu dai cuboid track 3 (5.44 m ve 
 sequence_02,cam01,,khong,0,0,,Release,
 sequence_02,cam03,,khong,0,0,,Release,
 sequence_02,cam05,,khong,0,0,,Release,
-sequence_03,cam01,,khong,3,0,LBL,Rework,Sua goc yaw track 2 (+180 deg) frame 6-9 va tach ID swap track 4-6 tu frame 12-19; phan camera cam01 (xe do 2.19 px va xe chay 1.71 px) dat Release
-sequence_03,cam03,,khong,3,0,LBL,Rework,Sua goc yaw track 2 (+180 deg) frame 6-9 va tach ID swap track 4-6 tu frame 12-19; phan camera cam03 (xe do 2.05 px va xe chay 2.23 px) dat Release
-sequence_03,cam05,,co,3,0,SNS,Rework,Dong bo lai timestamp cam05 toan sequence (f0-9 xe do 1.93 px vs xe chay 12.48 px - gap +10.55 px) ve gap < 6 px va sua ID swap track 4-6 tu frame 12-19
+sequence_03,cam01,,khong,4,0,LBL,Rework,Sua goc yaw track 2 (+180 deg) frame 6-9 va tach ID swap track 4-6 (2 implied_speed 84.46/84.44 m/s + 1 id_swap ghep cheo 0.099/0.061 m) tu frame 12-19; phan camera cam01 (xe do 2.19 px va xe chay 1.71 px) dat Release
+sequence_03,cam03,,khong,4,0,LBL,Rework,Sua goc yaw track 2 (+180 deg) frame 6-9 va tach ID swap track 4-6 (2 implied_speed 84.46/84.44 m/s + 1 id_swap ghep cheo 0.099/0.061 m) tu frame 12-19; phan camera cam03 (xe do 2.05 px va xe chay 2.23 px) dat Release
+sequence_03,cam05,,co,4,0,SNS,Rework,Dong bo lai timestamp cam05 toan sequence (P3 xac nhan F00/F09/F10 - f0-9 xe do 1.93 px vs xe chay 12.48 px - gap +10.55 px) ve gap < 6 px va sua ID swap track 4-6 (3 dong co) tu frame 12-19
 sequence_04,cam01,,khong,2,0,LBL,Rework,Sua chieu dai track 5 (l=9.50 m ve 3.0-6.0 m) frame 0-19 va xoa box ma track 90 (0 diem LiDAR) frame 4-11; phan camera cam01 (xe do 2.58 px va xe chay 2.09 px) sach
 sequence_04,cam03,,khong,0,0,,Release,
 sequence_04,cam05,,khong,2,0,LBL,Rework,Sua chieu dai track 5 (l=9.50 m ve 3.0-6.0 m) frame 0-19 va xoa box ma track 90 (0 diem LiDAR) frame 4-11; phan camera cam05 (xe do 3.08 px va xe chay 2.31 px) sach
