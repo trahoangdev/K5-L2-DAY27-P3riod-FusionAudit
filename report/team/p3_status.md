@@ -21,3 +21,7 @@ Long yêu cầu chốt cờ moving_only cam05 sequence 03 dựa trên ba lượt
 Hiện 9/9 dòng cờ được xác nhận đúng, precision phần đã xem 9/9, không có cờ sai đã quan sát và không có cơ sở tính recall. Chín dòng tương ứng bảy sự kiện. Nhật ký vẫn 13/30 lượt, còn 17, không phát sinh lượt mới. SNS/PRC là nguyên nhân đồng bộ đề xuất, P4 chốt mã cuối và điều kiện kiểm lại.
 
 Checkpoint flags vẫn còn lỗi track 2 dùng 4 lượt, vượt giới hạn 3. Chưa khóa tag hoặc chạy sequence 05. Trạng thái xác nhận này thay thế các ghi chú nghi vấn/chờ xác nhận moving_only trong các phần lịch sử phía trên.
+
+## Điều chỉnh theo yêu cầu Long
+
+Đã bỏ F05 cam01 track 2, giữ F06/F09/F10. Nhật ký còn 12 dòng. Xem audit_adjustments.md về lịch sử xác nhận F05 và giới hạn khi diễn giải số lượt thực tế. Các thống kê 13 dòng phía trên là trước chỉnh.
