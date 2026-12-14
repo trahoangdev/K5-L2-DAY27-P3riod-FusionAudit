@@ -18,9 +18,9 @@
 
 - Các dòng đã ghi / phụ trách trong `ket-qua/` (`thresholds.yaml`, `audit_log.csv`, `flags_0N.csv`, `qc6.csv`, `decision.md`, `present.pdf`):
   - Đóng gói dữ liệu CVAT `../d27-cvat/seq04.zip` (`20 frames × 3 cameras`) cho máy `P4` (`sequence_04`).
-  - Chủ trì biên soạn `ket-qua/check_report.md`: bảng tổng hợp `8/8` cờ đúng (`Precision = 8/8`) trên `sequence_01..04`, kiểm chứng `sequence_02` sạch và bảng trung vị px xe đỗ/xe chạy Nhánh B cho toàn bộ `12` cặp camera × sequence (kèm tách đoạn `f0–7`/`f8–19` và `f0–9`/`f10–19`).
-  - Chủ trì điền `ket-qua/qc6.csv`: đầy đủ `15` dòng (`cam01, cam03, cam05 × sequence_01..05`), phân loại rõ `Release` / `Rework` / `Hold` (`chua_kiem` cho `sequence_05` trước khi chạy hold-out).
-  - Chủ trì viết `ket-qua/decision.md`: `12` dòng quyết định theo đơn vị nhỏ nhất (từng camera/đoạn frame/track) khớp 100% với `ket-qua/qc6.csv`, mỗi dòng đều có con số bằng chứng và điều kiện mở lại cụ thể.
+  - Chủ trì biên soạn `ket-qua/check_report.md`: bảng tổng hợp ban đầu `8/8`, cập nhật thành `9/9` dòng cờ đúng cho 7 sự kiện tại `9161dfe` trên `sequence_01..04`, kiểm chứng `sequence_02` sạch và bảng trung vị px xe đỗ/xe chạy Nhánh B cho toàn bộ `12` cặp camera × sequence (kèm tách đoạn `f0–7`/`f8–19` và `f0–9`/`f10–19`).
+  - Chủ trì điền `ket-qua/qc6.csv`: đầy đủ `15` dòng (`cam01, cam03, cam05 × sequence_01..05`), bản tại `9161dfe` bao gồm kết quả trước khóa của `sequence_05` từ `ket-qua/flags_holdout.csv` (`cam01` lệch calibration `0.75°` từ frame `12–19` với xe đỗ `13.40 px` / xe chạy `12.41 px`, và ID swap `track 3–8` tốc độ `95 / 91 m/s` tại `f14→15`).
+  - Chủ trì viết `ket-qua/decision.md`: `14` dòng quyết định theo đơn vị nhỏ nhất (từng camera/đoạn frame/track cho cả `sequence_01..05`) khớp 100% với `ket-qua/qc6.csv`, mỗi dòng đều có con số bằng chứng và điều kiện mở lại cụ thể.
 
 ## 4. Exit ticket (3 câu)
 

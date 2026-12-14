@@ -30,6 +30,12 @@ Nhóm L2 thực hiện nhánh B. [TEAM.md](../../TEAM.md) ghi danh sách thành 
 
 [Commit fe17a2f](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/commit/fe17a2fdac9dedaa0e8f02e7f108b890f96b55cd) chứa kết quả seq05 trước khi có tag. Cấu hình ở commit này bật 6 luật. Nhóm giữ kết quả gốc để đối chiếu và không chạy lại. Không dùng kết quả đó để đánh giá độc lập bộ 8 luật của nhánh B.
 
-## 5. Công cụ và kiểm chứng
+## 5. Quyết định bàn giao
+
+[Phiếu QC](../../ket-qua/qc6.csv) và [quyết định chi tiết](../../ket-qua/decision.md) tách phần cần sửa khỏi phần có thể bàn giao. Seq01 cần hiệu chỉnh cam03 từ F08 và sửa track 3 từ F10. Seq02 có thể bàn giao. Seq03 cần kiểm tra đồng bộ cam05, sửa yaw của track 2 và khôi phục ID 4 và 6. Seq04 cần sửa kích thước track 5 và xử lý hộp không có xe ở track 90.
+
+Với seq05, [ba cờ trước khóa](../../ket-qua/flags_holdout.csv) gồm 0,75° tại cam01 F12–19 và hai bước nhảy tốc độ 95 và 91 m/s ở F14→15. Bản đối soát đề xuất Hold cho ba camera đến khi có phương án T4 được chấp nhận. Không cộng các cờ này vào 9/9.
+
+## 6. Công cụ và kiểm chứng
 
 [Công cụ chọn frame](../../ket-qua/cvat_features.md) thu hẹp danh sách ban đầu từ 22 ô camera × frame có cờ xuống 2 ô đề xuất. Chưa đo số lượt tiết kiệm thực tế. Nhóm dùng Codex hỗ trợ mã và tổng hợp số liệu, kiểm tra bằng dữ liệu giả, đối chiếu tọa độ và nhật ký do người xem CVAT cung cấp.

@@ -51,7 +51,7 @@ Tại mỗi frame, lấy trung vị độ lệch của xe chạy trừ trung v�
 
 Timestamp của nhãn và detection trùng nhau ở 20/20 frame. Đây là thời gian ghi trong hai tệp, chưa chứng minh hai cảm biến thu đồng thời. Không suy ra độ trễ tuyệt đối từ số pixel.
 
-Tại F00, F09 và F10, track 7 lệch lần lượt 18,36 / 9,42 / 6,25 px so với detection gần nhất. Track 3 lệch 1,56 / 0,19 / 1,15 px. Ngưỡng 6 px áp dụng cho chênh lệch giữa hai nhóm xe theo frame. Riêng độ lệch 6,25 px của track 7 ở F10 chưa đủ để kéo dài đoạn có cờ. P4 cần chốt mã nguyên nhân và phạm vi xử lý trong QC6.
+Tại F00, F09 và F10, track 7 lệch lần lượt 18,36 / 9,42 / 6,25 px so với detection gần nhất. Track 3 lệch 1,56 / 0,19 / 1,15 px. Ngưỡng 6 px áp dụng cho chênh lệch giữa hai nhóm xe theo frame. Riêng độ lệch 6,25 px của track 7 ở F10 chưa đủ để kéo dài đoạn có cờ. P4 chọn SNS trong QC6 và đề nghị kiểm tra đồng bộ toàn chuỗi. Khoảng vượt ngưỡng đo được là F00–09.
 
 ## Kiểm tra từ gốc repo
 

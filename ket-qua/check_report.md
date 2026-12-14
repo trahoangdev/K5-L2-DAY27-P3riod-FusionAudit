@@ -16,7 +16,7 @@ Nhóm xác nhận đúng **9/9 dòng cờ** của nhánh B trên bốn sequence 
 | `implied_speed` | `sequence_03` | 2 | 2 | 2 | 0 | 2/2 | `track 4` và `track 6` tại frame `11→12` cùng báo `84 m/s`; tọa độ & kích thước tráo hẳn cho nhau (ID swap, `LBL`) |
 | `no_support` | `sequence_04` | 1 | 1 | 1 | 0 | 1/1 | `track 90` frame `4–11`, `0` điểm LiDAR (`< 10 pts`) và không có detection 2D khớp — box ma (`MDL`/`LBL`) |
 | `ground_offset` | 01–04 | 0 | 0 | — | — | — | Không có đáy hộp lệch cùng phía quá 0,30 m trong 3 frame liên tiếp |
-| `id_swap` | 03 | 1 | 1 | 1 | 0 | 1/1 | F11→12, track 4 và 6. Sau khi ghép chéo hai tâm, sai lệch lớn nhất chỉ 0,10 m |
+| `id_swap` | 03 | 1 | 1 | 1 | 0 | 1/1 | F11→12, track 4 và 6. Sau khi ghép chéo, tâm lệch 0,099 m và 0,061 m, cả ba kích thước khớp. |
 | **Tổng** | **01–04** | **9** | **9** | **9** | **0** | **9/9** | 7 sự kiện riêng biệt. |
 
 Hai dòng `implied_speed` và một dòng `id_swap` cùng chỉ tới cặp track 4 và 6 ở F11→12. [Liên kết track 6](review_links.csv) dùng lượt cam03 F12 đã ghi cho track 4 ở dòng 10 của [nhật ký](audit_log.csv). Nhật ký có 13 lượt riêng biệt, gồm 4 lượt cho track 2 seq03, vượt 1 lượt. Xem [bảng đối soát và phân tích cam05](p2_review.md).
@@ -47,7 +47,7 @@ Dùng để tách **lệch calibration (`SNS`)** khỏi **lệch đồng bộ th
 | `sequence_02` | `cam05` | `0–19` | `2.07` | 80 | `2.50` | 60 | `+0.43` | Sạch |
 | `sequence_03` | `cam01` | `0–19` | `2.19` | 120 | `1.71` | 69 | `-0.48` | Sạch (camera) |
 | `sequence_03` | `cam03` | `0–19` | `2.05` | 80 | `2.23` | 69 | `+0.17` | Sạch (camera) |
-| `sequence_03` | `cam05` | **`0–9`** | **`1.93`** | 50 | **`12.48`** | 35 | **`+10.55`** | **Lệch đồng bộ (`SNS`/`PRC`)** — xe đỗ khớp, xe chạy lệch mạnh (`9–15.5 px`) |
+| `sequence_03` | `cam05` | **`0–9`** | **`1.93`** | 50 | **`12.48`** | 35 | **`+10.55`** | **Nghi lệch đồng bộ (`SNS`/`PRC`)** — xe đỗ khớp, xe chạy lệch mạnh (`9–15.5 px`) |
 | `sequence_03` | `cam05` | `10–19` | `2.13` | 50 | `4.98` | 26 | `+2.85` | Ngoài đoạn bị gắn cờ. Cần xem thêm trước khi kết luận về F10–19 |
 | `sequence_04` | `cam01` | `0–19` | `2.58` | 120 | `2.09` | 76 | `-0.50` | Sạch (camera; `track 5` riêng lệch `9.3 px` do sai chiều dài `9.50 m`) |
 | `sequence_04` | `cam03` | `0–19` | `1.79` | 60 | `2.92` | 76 | `+1.12` | Sạch |
@@ -65,3 +65,7 @@ Dùng để tách **lệch calibration (`SNS`)** khỏi **lệch đồng bộ th
 ## Đối soát nhật ký cập nhật bởi P3
 
 P3 xác nhận `moving_only` trên cam05 bằng ba lượt đã ghi ở dòng 2–4 của [nhật ký](audit_log.csv). F00 và F09 nằm trong đoạn có cờ, F10 là mốc đối chiếu ngay sau đoạn đó. Nhóm chưa đo trực tiếp độ trễ giữa camera và LiDAR nên nguyên nhân SNS/PRC vẫn là giả thuyết. Tổng số lượt giữ nguyên ở 13/30. Checkpoint `flags` chưa đạt. P3 xác nhận đủ bốn lượt cam01 của track 2 tại F05, F06, F09 và F10, vượt một lượt. Xem [đối chiếu từng frame](p2_review.md#đối-chiếu-giới-hạn-theo-track).
+
+## Phạm vi của kết quả seq05
+
+Ba dòng trong [kết quả gốc](flags_holdout.csv) xuất hiện ở commit `fe17a2f`, trước khi có tag. [Cấu hình của lần chạy đó](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/fe17a2f/ket-qua/thresholds.yaml) bật 6 luật. Các cột `checked` và `correct` đều để trống. Nhóm giữ nguyên tệp và loại ba dòng này khỏi mẫu số precision. Chưa có phép đo độc lập cho cấu hình 8 luật.

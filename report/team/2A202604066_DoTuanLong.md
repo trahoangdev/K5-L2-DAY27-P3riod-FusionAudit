@@ -29,7 +29,7 @@ Track 7 dịch về trước xuyên suốt frame, trong khi xe đỗ track 3 gi�
 
 Long xác nhận 9 lượt gồm cam05 frame 0, 9, 10; cam01 frame 5, 6, 9, 10; cam03 frame 11, 12. Đã ghi đủ 9 dòng audit_log.csv. Track 2 dùng 4 lượt, vượt giới hạn 3 lượt/track. Sequence 03 dùng 9/10 lượt. Ở thời điểm chỉ có dữ liệu P3, nhóm dùng 9/30 lượt, còn 21 lượt tổng nhưng chỉ còn 1 lượt ở 03.
 
-## Cập nhật từ P4 và trạng thái cam05
+## Ghi nhận trước khi chốt cam05
 
 Cam05 sequence 03 được giữ là nghi vấn lệch đồng bộ. Cơ sở là chênh lệch trung vị xe chạy trừ xe đỗ 9,7 px ở frame 0–9, trung vị gộp xe chạy 12,5 px và xe đỗ 1,9 px. Hai cách tính khác nhau nên không lấy 12,5 trừ 1,9 để tái tạo 9,7. Track 7 có residual 18,36 px tại F0 và 9,42 px tại F9. Sai lệch tính với detection 2D gần nhất, không phải nhãn chuẩn. Chưa xác nhận trực quan hướng và mức lệch của hộp với khối màu. Cần đối chiếu hình chiếu trong cùng frame và timestamp camera–LiDAR, đồng thời loại trừ lỗi detection hoặc hình chiếu trước khi chốt nguyên nhân SNS/PRC. Giữ checked/correct trống.
 
