@@ -19,7 +19,7 @@ Nhóm xác nhận đúng **9/9 dòng cờ** của nhánh B trên bốn sequence 
 | `id_swap` | 03 | 1 | 1 | 1 | 0 | 1/1 | F11→12, track 4 và 6. Sau khi ghép chéo, tâm lệch 0,099 m và 0,061 m, cả ba kích thước khớp. |
 | **Tổng** | **01–04** | **9** | **9** | **9** | **0** | **9/9** | 7 sự kiện riêng biệt. |
 
-Hai dòng `implied_speed` và một dòng `id_swap` cùng chỉ tới cặp track 4 và 6 ở F11→12. [Liên kết track 6](review_links.csv) dùng lượt cam03 F12 đã ghi cho track 4 ở dòng 10 của [nhật ký](audit_log.csv). Nhật ký có 13 lượt riêng biệt, gồm 4 lượt cho track 2 seq03, vượt 1 lượt. Xem [bảng đối soát và phân tích cam05](p2_review.md).
+Hai dòng `implied_speed` và một dòng `id_swap` cùng chỉ tới cặp track 4 và 6 ở F11→12. [Liên kết track 6](review_links.csv) dùng lượt cam03 F12 đã ghi cho track 4 ở dòng 9 của [nhật ký](audit_log.csv). Tệp còn 12 dòng dữ liệu sau khi P3 bỏ F05. Xem [bảng đối soát và phân tích cam05](p2_review.md).
 
 ---
 
@@ -64,7 +64,7 @@ Dùng để tách **lệch calibration (`SNS`)** khỏi **lệch đồng bộ th
 
 ## Đối soát nhật ký cập nhật bởi P3
 
-P3 xác nhận `moving_only` trên cam05 bằng ba lượt đã ghi ở dòng 2–4 của [nhật ký](audit_log.csv). F00 và F09 nằm trong đoạn có cờ, F10 là mốc đối chiếu ngay sau đoạn đó. Nhóm chưa đo trực tiếp độ trễ giữa camera và LiDAR nên nguyên nhân SNS/PRC vẫn là giả thuyết. Tổng số lượt giữ nguyên ở 13/30. Checkpoint `flags` chưa đạt. P3 xác nhận đủ bốn lượt cam01 của track 2 tại F05, F06, F09 và F10, vượt một lượt. Xem [đối chiếu từng frame](p2_review.md#đối-chiếu-giới-hạn-theo-track).
+P3 xác nhận `moving_only` trên cam05 bằng ba lượt đã ghi ở dòng 2–4 của [nhật ký](audit_log.csv). F00 và F09 nằm trong đoạn có cờ, F10 là mốc đối chiếu ngay sau đoạn đó. Nhóm chưa đo trực tiếp độ trễ giữa camera và LiDAR nên nguyên nhân SNS/PRC vẫn là giả thuyết. Checkpoint `flags` đạt với ba dòng cam01 của track 2 ở F06, F09 và F10. P3 từng xác nhận mở cả F05, tương ứng 4/3 lượt. Việc bỏ dòng F05 chưa giải quyết chênh lệch này. Xem [đối chiếu từng frame](p2_review.md#đối-chiếu-giới-hạn-theo-track).
 
 ## Phạm vi của kết quả seq05
 

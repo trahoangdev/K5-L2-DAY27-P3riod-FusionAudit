@@ -18,12 +18,24 @@ em{display:inline-block;width:24px;line-height:24px;margin-right:4px}
 nav,ul{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px}
 ul{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid #e1e8ee;color:#44596c}
 strong{color:#193853;margin-right:18px}output{display:block;position:sticky;top:5px;padding:11px 16px;background:#193853;color:white;border-radius:9px;margin-top:16px;font-variant-numeric:tabular-nums}
-@media(max-width:620px){section{padding:12px}strong{display:block}output{font-size:13px}}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr));gap:16px;margin-bottom:22px}
+article{background:#fff;border:1px solid #dce4ec;border-radius:12px;padding:14px 18px}
+h3{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:17px}
+h3 span{font-size:13px;color:#087663}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid #e1e8ee}
+th:first-child{text-align:left}thead{color:#526477;font-size:13px}
+tbody tr:last-child>*{border:0}a{color:#175785;text-underline-offset:3px}
+button{scroll-margin:130px}button:target{outline:3px solid #175785;outline-offset:-3px}
+output{z-index:1}
+@media(max-width:620px){section,article{padding:12px}strong{display:block}output{font-size:13px}th,td{padding:6px 2px}}
 </style>
 <main>
 <header>P3RIOD &nbsp; / &nbsp; DAY 27 &nbsp; / &nbsp; NHÁNH B</header>
 <h1>Chọn frame kiểm tra trên CVAT</h1>
-<p>Mỗi cột là một frame. Chọn ô để xem độ lệch trung vị và số phép ghép của hai nhóm xe.</p>
+<p>So sánh độ lệch trung vị (px) ở hai phía của mốc đổi trạng thái. Chọn số frame để xem cỡ mẫu trên lưới.</p>
+<div class="pairs"><!--PAIRS--></div>
+<h2>Độ lệch theo camera và frame</h2>
 <nav><span><em class="ok">·</em>Trong ngưỡng</span><span><em class="calib">C</em>Lệch chung</span>
 <span><em class="sync">S</em>Xe chạy lệch nhiều hơn</span><span><em class="missing">–</em>Thiếu đối chứng</span></nav>
 <output>Chưa chọn ô · Cột bên phải tổng hợp toàn sequence.</output>
@@ -35,9 +47,12 @@ Mỗi đoạn có cờ camera được đề xuất một frame có cả hai nh�
 <script>
 const detail = document.querySelector('output');
 for (const button of document.querySelectorAll('button')) {
-  for (const event of ['focus','click','mouseenter']) {
+  for (const event of ['focus','click','mousemove']) {
     button.addEventListener(event, () => detail.textContent = button.title);
   }
+}
+for (const link of document.querySelectorAll('.pairs a')) {
+  link.addEventListener('click', () => document.getElementById(link.hash.slice(1)).focus());
 }
 </script>
 </html>

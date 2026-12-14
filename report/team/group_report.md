@@ -4,7 +4,7 @@
 
 Nhóm L2 thực hiện nhánh B. [TEAM.md](../../TEAM.md) ghi danh sách thành viên và đối chiếu ba nguồn dữ liệu tại T1. P1 rà ngưỡng, P2 chạy bộ kiểm tra, P3 ghi nhật ký và điều phối, P4 lập phiếu QC.
 
-**Trạng thái hồ sơ** — Nhóm giữ đủ 13 lượt xem. Checkpoint `submit` còn một lỗi ở track 2 của seq03, đã xem 4 lượt so với giới hạn 3. Nhóm chưa tạo tag và giữ nguyên kết quả seq05 đã chạy trước khóa.
+**Trạng thái bản P2 để nhóm rà soát** — `flags`, `holdout` và `submit` đều đạt khi kiểm tra 12 dòng nhật ký. [P3 đã bỏ F05](audit_adjustments.md) dù trước đó xác nhận đã mở ảnh này. Nhóm cần đối soát mức 4/3 lượt thực tế theo xác nhận ban đầu. Nhóm chưa tạo `lock-d27` và giữ nguyên kết quả seq05 đã chạy trước khóa.
 
 [Bài trình bày 5 trang](../../ket-qua/present.pdf) · [Đối chiếu lượt xem](../../ket-qua/p2_review.md) · [Phiếu QC](../../ket-qua/qc6.csv) · [Quyết định bàn giao](../../ket-qua/decision.md)
 
@@ -12,19 +12,19 @@ Nhóm L2 thực hiện nhánh B. [TEAM.md](../../TEAM.md) ghi danh sách thành 
 
 [Bộ ngưỡng](../../ket-qua/thresholds.yaml) dùng 8 luật, gồm 6 luật gốc và 2 luật bổ sung. Trên 41 track, 25 xe có vận tốc trung vị không quá 0,75 m/s và 16 xe đạt ít nhất 6,77 m/s. Mốc 1 m/s tách hai nhóm. Luật `ground_offset` không phát hiện vi phạm. Luật `id_swap` phát hiện cặp 4 và 6 ở seq03.
 
-| Sequence | Cờ đúng / đã xem | Sự kiện | Lượt CVAT | Phát hiện |
+| Sequence | Cờ đúng / đã xem | Sự kiện | Dòng CSV sau điều chỉnh | Phát hiện |
 | --- | ---: | ---: | ---: | --- |
 | 01 | 2/2 | 2 | 2 | Cam03 lệch 1,10° từ F08. Track 3 dài thêm 25% từ F10. |
 | 02 | Không có cờ | 0 | 0 | Khi hạ thử hai ngưỡng xuống 0,03 và 4 px vẫn không có cờ. |
-| 03 | 5/5 | 3 | 9 | Cam05 F00–09, yaw track 2 F06–09 và đổi ID 4 với 6 tại F11→12. |
+| 03 | 5/5 | 3 | 8 | Cam05 F00–09, yaw track 2 F06–09 và đổi ID 4 với 6 tại F11→12. |
 | 04 | 2/2 | 2 | 2 | Track 5 dài 9,50 m. Track 90 có 0 điểm LiDAR trong 8 frame. |
-| **Tổng** | **9/9** | **7** | **13** | Hai cờ tốc độ và một cờ đổi ID mô tả cùng một sự kiện. |
+| **Tổng** | **9/9** | **7** | **12** | Hai cờ tốc độ và một cờ đổi ID mô tả cùng một sự kiện. |
 
 Ở seq01 cam03, xe đỗ và xe chạy cùng lệch khoảng 19–21 px. Ở seq03 cam05, hai trung vị lần lượt là 1,93 và 12,48 px. P3 xác nhận cờ qua F00, F09 và F10. Độ trễ thực tế giữa hai cảm biến chưa được đo. Xem [bảng đúng/sai](../../ket-qua/check_report.md). Mẫu đã xem chưa có cờ sai và chưa đủ để tính recall.
 
 ## 3. Đối chiếu lượt mở ảnh
 
-[Nhật ký](../../ket-qua/audit_log.csv) ghi 13/30 lượt. Riêng seq03 có 9/10 lượt, gồm 3 ở cam05, 4 ở cam01 và 2 ở cam03. P3 xác nhận đã mở cam01 F05, F06, F09 và F10 cho track 2. Cả bốn frame khác nhau. Nhóm giữ đủ dòng 5–8. Checkpoint `flags` báo vượt một lượt nên chưa tạo `lock-d27`.
+[Nhật ký](../../ket-qua/audit_log.csv) hiện có 12 dòng dữ liệu. Seq03 có 8 dòng, gồm 3 ở cam05, 3 ở cam01 và 2 ở cam03. P3 giữ F06, F09 và F10 cho track 2 ở cam01. Số 13 lượt trong tài liệu trước điều chỉnh tính cả F05. Chưa có xác nhận F05 bị ghi nhầm. Xem [bàn giao của P3](p3_status.md).
 
 Ở cam03 F12, lượt của track 4 cũng cho thấy track 6. [Liên kết bằng chứng](../../ket-qua/review_links.csv) ghi nhận cùng một ảnh. Sau khi ghép chéo, hai tâm chỉ cách vị trí cũ 0,099 và 0,061 m. [Đối soát của P2](../../ket-qua/p2_review.md) giải thích cách đếm lượt và cờ.
 
@@ -50,4 +50,4 @@ Với seq05, [ba cờ trước khóa](../../ket-qua/flags_holdout.csv) gồm 0,7
 
 ## 6. Công cụ và kiểm chứng
 
-[Công cụ chọn frame](../../ket-qua/cvat_features.md) thu hẹp danh sách ban đầu từ 22 ô camera × frame có cờ xuống 2 ô đề xuất. Chưa đo số lượt tiết kiệm thực tế. Nhóm dùng Codex hỗ trợ mã và tổng hợp số liệu, kiểm tra bằng dữ liệu giả, đối chiếu tọa độ và nhật ký do người xem CVAT cung cấp.
+[Công cụ chọn frame](../../ket-qua/cvat_features.md) đề xuất 2 ô trong 22 ô camera × frame có cờ. Khi đọc 8 trung vị ở hai mốc, bản cũ cần chọn 4 ô, bản mới hiển thị sẵn cả 8 giá trị. [Slide 6 bổ sung](../../ket-qua/tinh-nang/slide-06.pdf) trình bày phép đo này. Chưa đo số lượt xem ảnh CVAT tiết kiệm được. Nhóm dùng Codex hỗ trợ mã và tổng hợp số liệu, kiểm tra bằng dữ liệu giả, đối chiếu tọa độ và nhật ký do người xem CVAT cung cấp.
