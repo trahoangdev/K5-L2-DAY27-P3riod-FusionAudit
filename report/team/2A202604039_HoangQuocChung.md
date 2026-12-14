@@ -20,7 +20,7 @@
   - Nâng cấp CVAT local lên `v2.85.0`, đóng gói `../d27-cvat/seq01.zip` (`20 frames × 3 cameras`) và dựng task `D27-P3RIOD-seq01` (nạp đủ 10 track cuboid từ `data/sequence_01/labels.json`).
   - Hoàn thiện mục **T1 · Ba nhân chứng (frame 0, `sequence_01`)** trong `TEAM.md` (`track 4` xe đỗ, `track 8` xe chạy, xác nhận 3 nhân chứng đồng ý nhau).
   - Chủ trì lập, rà soát và chốt `ket-qua/thresholds.yaml` (giữ cứng `calib_deg: 0.5`, đầy đủ `# lý do:` dẫn số từ `track_health_01..04.csv`, đồng bộ đủ 8 luật Nhánh B), vượt qua `python -m labkit --checkpoint thresholds`.
-  - Xác nhận trực quan 2 cờ của `sequence_01` (`calib_step` trên `cam03` f10 `track 4` và `size_drift` trên `cam01` f12 `track 3`), được ghi tại dòng `13–14` của `ket-qua/audit_log.csv` (trong tổng `13/30` lượt) và xác nhận `checked=yes, correct=yes` tại dòng `2–3` của `ket-qua/flags_01.csv` (góp phần hoàn tất `9/9` cờ đúng).
+  - Xác nhận trực quan 2 cờ của `sequence_01` (`calib_step` trên `cam03` f10 `track 4` và `size_drift` trên `cam01` f12 `track 3`), được ghi tại dòng `12–13` của `ket-qua/audit_log.csv` (trong tổng `12/30` lượt) và xác nhận `checked=yes, correct=yes` tại dòng `2–3` của `ket-qua/flags_01.csv` (góp phần hoàn tất `9/9` cờ đúng).
 
 ## 4. Exit ticket (3 câu)
 
