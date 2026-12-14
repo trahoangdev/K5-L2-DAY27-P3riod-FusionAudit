@@ -64,7 +64,7 @@ def main():
         fill(root)
         # Real starter TEAM.md filled (keeping bottom ## Cá nhân section) must PASS
         real_team = (
-            (ROOT / "TEAM.md").read_text(encoding="utf-8")
+            (ROOT / "tests" / "fixtures" / "TEAM.md").read_text(encoding="utf-8")
             .replace("- Tên nhóm (mã nhóm):", "- Tên nhóm (mã nhóm): N01")
             .replace("- Lớp / Level:", "- Lớp / Level: L3")
             .replace("K5-<Level>-DAY27-<TenNhom>-FusionAudit", "K5-L3-DAY27-N01-FusionAudit")
