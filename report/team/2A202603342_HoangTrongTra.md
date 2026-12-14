@@ -22,7 +22,7 @@
 - [Bảng trung vị](../../ket-qua/camera_medians.csv) có 12 dòng số liệu. [Công cụ chọn frame](../../ket-qua/tinh-nang/fusion_triage.py) chỉ dùng số liệu sequence 01–04.
 - [Đối soát 13 lượt và ghi chú slide 2, 4](../../ket-qua/p2_review.md). [Công cụ soát nhật ký](../../scripts/check_reviews.py) kiểm tra các cờ đã đánh dấu và đếm số cờ có dòng nhật ký khớp.
 - P3 xác nhận cờ `moving_only` của seq03 cam05 qua ba lượt F00, F09 và F10 đã ghi. P2 đối chiếu được 9/9 cờ đúng theo nhật ký, tương ứng 7 sự kiện trong 13 lượt. Nhóm chưa đo trực tiếp độ trễ giữa camera và LiDAR.
-- Có dùng Codex hỗ trợ lập trình và tổng hợp số liệu. Đã chạy kiểm thử với dữ liệu giả và đối chiếu các bước nhảy với tọa độ từng frame. P2 chưa chạy seq05 và đang chờ Coach hướng dẫn về track 2 của seq03 vượt một lượt và kết quả seq05 đã có trên main trước khi khóa tag.
+- Có dùng Codex hỗ trợ lập trình và tổng hợp số liệu. Đã chạy kiểm thử với dữ liệu giả và đối chiếu các bước nhảy với tọa độ từng frame. P2 đối chiếu danh sách của P3 với bốn lượt cam01 F05, F06, F09 và F10 của track 2. Checkpoint `flags` chưa đạt nên P2 chưa tạo `lock-d27`. Nhóm đã có kết quả seq05 ở commit `fe17a2f` trước khi khóa. P2 không chạy lại seq05.
 
 ## 4. Exit ticket (3 câu)
 

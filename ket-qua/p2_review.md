@@ -4,7 +4,7 @@
 
 ## Bằng chứng thực tế
 
-[Nhật ký của P3](audit_log.csv) ghi 13/30 lượt, còn 17 lượt toàn nhóm. Riêng seq03 đã dùng 9/10 lượt, track 2 đã dùng 4/3 lượt. Giữ nguyên cả bốn lượt và chờ hướng dẫn của Coach. Bảng dưới dùng số dòng tính cả tiêu đề CSV, thay cho [kế hoạch ban đầu](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/538b40d/ket-qua/p2_review.md).
+[Nhật ký của P3](audit_log.csv) ghi 13/30 lượt, còn 17 lượt toàn nhóm. Riêng seq03 đã dùng 9/10 lượt, track 2 đã dùng 4/3 lượt. P3 đã đối chiếu danh sách mở ảnh. Bốn lượt của track 2 đều thuộc cam01 và khác frame. Không có lượt trùng. Bảng dưới dùng số dòng tính cả tiêu đề CSV, thay cho [kế hoạch ban đầu](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/538b40d/ket-qua/p2_review.md).
 
 | Sequence | Lượt | Cờ có kết luận | Bằng chứng |
 | --- | ---: | ---: | --- |
@@ -12,6 +12,19 @@
 | [02](flags_02.csv) | 0 | Không có cờ | Không tính vào mẫu số precision. |
 | [03](flags_03.csv) | 9 | 5/5 | Dòng 2–4 cho cam05, dòng 5–8 cho yaw, dòng 9–10 cho cặp ID 4–6. |
 | [04](flags_04.csv) | 2 | 2/2 | Dòng 11–12. P4 xác nhận hộp dài bất thường ở track 5 và hộp không có xe ở track 90. |
+
+## Đối chiếu giới hạn theo track
+
+P3 xác nhận nguyên văn “cam05: 0,9,10; cam01: 5,6,9,10; cam03: 11,12”. Danh sách khớp 9 dòng của seq03. Theo [quy định lượt xem](../RULES.md), F05 và F10 là hai ảnh đối chiếu riêng dù cùng phục vụ kiểm tra một cờ.
+
+| Dòng nhật ký | cam01, track 2 | Vai trò khi kiểm tra yaw |
+| --- | --- | --- |
+| 5 | F05 | Hướng xe trước khi đổi |
+| 6 | F06 | Bắt đầu đảo 180° |
+| 7 | F09 | Frame cuối còn đảo hướng |
+| 8 | F10 | Hướng trở lại như trước, lượt thứ tư theo thứ tự nhật ký |
+
+Mức 13/30 của nhóm và 9/10 của seq03 không bù được phần vượt 1 lượt của track 2. Theo [quy trình nộp](../SUBMISSION.md), chỉ tạo tag sau khi qua checkpoint `flags`. Bản này chưa đủ điều kiện. Với lần kiểm tra sau, dùng số liệu yaw để định vị hai biên rồi chọn tối đa ba ảnh cho một track.
 
 ## Vì sao track 6 dùng được lượt của track 4?
 
@@ -53,6 +66,6 @@ Lệnh đầu xác nhận đủ nhật ký cho 9/9 cờ, precision 9/9. Lệnh s
 
 **Slide 2 · Kết quả bộ kiểm định.** Bốn sequence cho lần lượt 2, 0, 5 và 2 cờ. Ở seq03, hai track nhảy hơn 8,44 m trong 0,1 giây. Khi ghép chéo, sai lệch lớn nhất còn 0,10 m. Hai ID đã đổi xe. P3 cũng xác nhận cờ cam05. Precision trên các cờ thực hành là 9/9. Chưa có cơ sở tính recall.
 
-**Slide 4 · Trạng thái kiểm tra độc lập.** Commit `fe17a2f` trên main đã chứa kết quả seq05 trước khi có tag `lock-d27`. Cấu hình trong commit đó bật 6 luật, còn bản nhánh B bật 8. Chưa có căn cứ công nhận kết quả này là phép thử độc lập của nhánh B. Giữ nguyên kết quả đã có và chờ Coach hướng dẫn.
+**Slide 4 · Trạng thái kiểm tra độc lập.** Commit `fe17a2f` trên main đã chứa kết quả seq05 trước khi có tag `lock-d27`. Cấu hình trong commit đó bật 6 luật, còn bản nhánh B bật 8. Chưa có căn cứ công nhận kết quả này là phép thử độc lập của nhánh B. Giữ nguyên kết quả đầu tiên. Không chạy lại hoặc gắn tag hồi tố.
 
 **Demo tùy chọn.** Chạy [công cụ chọn frame](cvat_features.md). So seq01 cam03 F08 với seq03 cam05 F03. Bộ lọc chọn 2 ô khởi đầu từ 22 ô có cờ camera. Đây là số ô đề xuất, chưa đo mức tiết kiệm lượt xem thực tế.

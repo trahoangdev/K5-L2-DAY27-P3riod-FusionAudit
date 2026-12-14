@@ -64,4 +64,4 @@ Dùng để tách **lệch calibration (`SNS`)** khỏi **lệch đồng bộ th
 
 ## Đối soát nhật ký cập nhật bởi P3
 
-P3 xác nhận `moving_only` trên cam05 bằng ba lượt đã ghi ở dòng 2–4 của [nhật ký](audit_log.csv). F00 và F09 nằm trong đoạn có cờ, F10 là mốc đối chiếu ngay sau đoạn đó. Nhóm chưa đo trực tiếp độ trễ giữa camera và LiDAR nên nguyên nhân SNS/PRC vẫn là giả thuyết. Tổng số lượt giữ nguyên ở 13/30. Checkpoint `flags` chưa đạt do track 2 của seq03 vượt một lượt.
+P3 xác nhận `moving_only` trên cam05 bằng ba lượt đã ghi ở dòng 2–4 của [nhật ký](audit_log.csv). F00 và F09 nằm trong đoạn có cờ, F10 là mốc đối chiếu ngay sau đoạn đó. Nhóm chưa đo trực tiếp độ trễ giữa camera và LiDAR nên nguyên nhân SNS/PRC vẫn là giả thuyết. Tổng số lượt giữ nguyên ở 13/30. Checkpoint `flags` chưa đạt. P3 xác nhận đủ bốn lượt cam01 của track 2 tại F05, F06, F09 và F10, vượt một lượt. Xem [đối chiếu từng frame](p2_review.md#đối-chiếu-giới-hạn-theo-track).

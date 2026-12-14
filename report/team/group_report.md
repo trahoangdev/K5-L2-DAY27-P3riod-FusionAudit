@@ -1,30 +1,35 @@
-# Báo cáo nhóm · Day 27
+# P3riod · Kiểm định hợp nhất camera và LiDAR
 
-## 1. Thông tin nhóm
+## 1. Nhóm và phạm vi
 
-- Tên nhóm: P3riod
-- Nhánh thực hiện: B (chốt lại sau T2)
-- Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md)
+Nhóm L2 thực hiện nhánh B. [TEAM.md](../../TEAM.md) ghi danh sách thành viên và đối chiếu ba nguồn dữ liệu tại T1. P1 rà ngưỡng, P2 chạy bộ kiểm tra, P3 ghi nhật ký và điều phối, P4 lập phiếu QC.
 
-## 2. Tóm tắt ngưỡng và kết quả kiểm định
+**Trạng thái hồ sơ** — Chưa đủ điều kiện khóa. Track 2 của seq03 có 4 lượt xem, vượt giới hạn 3. Nhóm đã có kết quả seq05 trước khi tạo tag. Hai vấn đề này được ghi riêng với kết quả kiểm định trên seq01–04.
 
-- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml`
-- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`
-- Quỹ lượt mở ảnh đã dùng: `... / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`)
+## 2. Ngưỡng và kết quả thực hành
 
-## 3. Kết quả sequence kiểm tra (sequence 05)
+[Bộ ngưỡng](../../ket-qua/thresholds.yaml) dùng 8 luật, gồm 6 luật gốc và 2 luật bổ sung. Trên 41 track, 25 xe có vận tốc trung vị không quá 0,75 m/s và 16 xe đạt ít nhất 6,77 m/s. Mốc 1 m/s tách hai nhóm. Luật `ground_offset` không phát hiện vi phạm. Luật `id_swap` phát hiện cặp 4 và 6 ở seq03.
 
-Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
+| Sequence | Cờ đúng / đã xem | Sự kiện | Lượt CVAT | Phát hiện |
+| --- | ---: | ---: | ---: | --- |
+| 01 | 2/2 | 2 | 2 | Cam03 lệch 1,10° từ F08. Track 3 dài thêm 25% từ F10. |
+| 02 | Không có cờ | 0 | 0 | Khi hạ thử hai ngưỡng xuống 0,03 và 4 px vẫn không có cờ. |
+| 03 | 5/5 | 3 | 9 | Cam05 F00–09, yaw track 2 F06–09 và đổi ID 4 với 6 tại F11→12. |
+| 04 | 2/2 | 2 | 2 | Track 5 dài 9,50 m. Track 90 có 0 điểm LiDAR trong 8 frame. |
+| **Tổng** | **9/9** | **7** | **13** | Hai cờ tốc độ và một cờ đổi ID mô tả cùng một sự kiện. |
 
-...
+Ở seq01 cam03, xe đỗ và xe chạy cùng lệch khoảng 19–21 px. Ở seq03 cam05, hai trung vị lần lượt là 1,93 và 12,48 px. P3 xác nhận cờ qua F00, F09 và F10. Độ trễ thực tế giữa hai cảm biến chưa được đo. Xem [bảng đúng/sai](../../ket-qua/check_report.md). Mẫu đã xem chưa có cờ sai và chưa đủ để tính recall.
 
-## 4. Quyết định bàn giao và điều kiện
+## 3. Đối chiếu lượt mở ảnh
 
-Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket-qua/qc6.csv` và `ket-qua/decision.md`):
+[Nhật ký](../../ket-qua/audit_log.csv) ghi 13/30 lượt. Riêng seq03 có 9/10 lượt, gồm 3 ở cam05, 4 ở cam01 và 2 ở cam03. P3 xác nhận đã mở cam01 F05, F06, F09 và F10 cho track 2. Cả bốn frame khác nhau. Nhóm giữ đủ dòng 5–8. Checkpoint `flags` báo vượt một lượt nên chưa tạo `lock-d27`.
 
-...
+Ở cam03 F12, lượt của track 4 cũng cho thấy track 6. [Liên kết bằng chứng](../../ket-qua/review_links.csv) ghi nhận cùng một ảnh. Sau khi ghép chéo, hai tâm chỉ cách vị trí cũ 0,099 và 0,061 m. [Đối soát của P2](../../ket-qua/p2_review.md) giải thích cách đếm lượt và cờ.
 
-## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
+## 4. Giới hạn của kết quả seq05
 
-- Chi tiết đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md`.
-- Nếu có làm phần cộng điểm Xưởng tính năng CVAT: xem `ket-qua/cvat_features.md` và mã trong `ket-qua/tinh-nang/`.
+[Commit fe17a2f](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/commit/fe17a2fdac9dedaa0e8f02e7f108b890f96b55cd) chứa kết quả seq05 trước khi có tag. Cấu hình ở commit này bật 6 luật. Nhóm giữ kết quả gốc để đối chiếu và không chạy lại. Không dùng kết quả đó để đánh giá độc lập bộ 8 luật của nhánh B.
+
+## 5. Công cụ và kiểm chứng
+
+[Công cụ chọn frame](../../ket-qua/cvat_features.md) thu hẹp danh sách ban đầu từ 22 ô camera × frame có cờ xuống 2 ô đề xuất. Chưa đo số lượt tiết kiệm thực tế. Nhóm dùng Codex hỗ trợ mã và tổng hợp số liệu, kiểm tra bằng dữ liệu giả, đối chiếu tọa độ và nhật ký do người xem CVAT cung cấp.
