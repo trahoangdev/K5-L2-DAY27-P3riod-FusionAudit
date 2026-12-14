@@ -9,20 +9,25 @@
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
-- Ngưỡng đã đề xuất và con số làm căn cứ: ...
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): ...
-- Một lần đổi ý khi thấy số liệu mới: ...
-- Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: ...
+- Đề xuất giữ `moving_speed_ms = 1,0` m/s. Trong 41 track thực hành, 25 track có vận tốc trung vị tối đa 0,75 m/s, 16 track còn lại đạt ít nhất 6,77 m/s.
+- Đối chiếu CVAT đang chờ xác nhận. Sequence 02 trên máy P2 có 0 cờ. Ứng viên để xem cùng P3 là cặp track 4 và 6 của sequence 03 ở frame 11–12. Chưa ghi đúng/sai.
+- Điểm cần xem lại từ số liệu là cách đọc vận tốc. Hai track 4 và 6 có vận tốc trung vị chỉ 0,55 và 0,45 m/s, nhưng từng track nhảy hơn 8,44 m trong 0,1 giây. Khi đổi chéo hai ID, sai lệch lớn nhất chỉ 0,10 m. Vì vậy cần kiểm tra giả thuyết đổi ID trước khi kết luận xe chạy quá nhanh.
+- Để phân biệt hai lỗi, so nhóm đỗ và nhóm chạy trong cùng frame. Ở seq01 cam03 F08, hai trung vị lần lượt là 19,09 và 22,17 px, nghi hiệu chuẩn. Ở seq03 cam05 F03, hai giá trị là 1,71 và 15,50 px, nghi lệch thời gian.
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/` (`thresholds.yaml`, `audit_log.csv`, `flags_0N.csv`, `qc6.csv`, `decision.md`, `present.pdf`): ...
+- Trên máy P2, CVAT 2.85.0 đã nhận task `D27-P3RIOD-seq02` (#56, job #64) qua chức năng tạo task từ bản sao lưu. Đã đối chiếu 20 frame, đủ 60/60 cặp ma trận camera khớp gói nhập và 200/200 cuboid khớp frame, ID, vị trí, hướng và kích thước trong dữ liệu nguồn. Bước kiểm tra dữ liệu nhập này dùng 0 lượt ảnh.
+- Hai luật bổ sung trong [bộ kiểm định](../../scripts/fusion_checks_l2.py) là `ground_offset` và `id_swap`. Các trường hợp thử nằm trong [test_branch_b.py](../../tests/test_branch_b.py).
+- Bốn bảng `track_health` và [ngưỡng đề xuất](../../ket-qua/thresholds.yaml) dùng cho lần chạy thực hành. [Cờ seq03](../../ket-qua/flags_03.csv) dòng 4–6 cùng mô tả một lần chuyển frame. Cần tránh đếm ba lần cùng một sự kiện.
+- [Bảng trung vị](../../ket-qua/camera_medians.csv) có 12 dòng số liệu. [Công cụ chọn frame](../../ket-qua/tinh-nang/fusion_triage.py) chỉ dùng số liệu sequence 01–04.
+- [Đề xuất 12 lượt đối chiếu và ghi chú slide 2, 4](../../ket-qua/p2_review.md). [Công cụ soát nhật ký](../../scripts/check_reviews.py) kiểm tra các cờ đã đánh dấu và đếm số cờ có dòng nhật ký khớp.
+- Có dùng Codex hỗ trợ lập trình và tổng hợp số liệu. Đã chạy kiểm thử với dữ liệu giả và đối chiếu các bước nhảy với tọa độ từng frame. Phần xác nhận trực quan và holdout còn chờ nhóm thực hiện.
 
 ## 4. Exit ticket (3 câu)
 
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - Trả lời: ...
+   - Nghi lệch đồng bộ thời gian giữa camera và LiDAR. Kiểm tra timestamp và độ lệch theo vận tốc trên nhiều track. Chọn SNS nếu sai ở cảm biến, PRC nếu sai ở bước ghép frame.
 2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - Trả lời: ...
+   - Khóa trước để đo khả năng áp dụng trên dữ liệu chưa dùng khi chọn ngưỡng. Tag lưu đúng phiên bản mã và cấu hình để coach có thể kiểm tra lại.
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - Trả lời: ...
+   - Có thể đổi ID giữa hai xe hoặc đặt sai tâm một cuboid. Dùng số liệu frame trước để dự kiến vị trí hai xe, sau đó mở frame ngay sau bước nhảy trên camera thấy cả hai. Nếu hai hộp vẫn ôm xe nhưng đổi vị trí của nhau thì nghi đổi ID. Nếu một hộp lệch khỏi cả xe và cụm điểm thì nghi sai tâm. Nếu thiếu bằng chứng thì giữ Hold.

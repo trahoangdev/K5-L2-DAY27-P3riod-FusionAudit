@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm định Camera–LiDAR · P3riod</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#172e43;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:32px 4%}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(24px,4vw,36px);letter-spacing:-1px}h2{font-size:19px}
+header{color:#087663;font-weight:750;font-size:12px;letter-spacing:2px;margin-bottom:8px}
+section{background:white;padding:18px 22px;margin:16px 0;border:1px solid #dce4ec;border-radius:14px}
+.scroll{overflow:auto}.line{min-width:790px;display:grid;grid-template-columns:65px repeat(var(--n),1fr) 123px;gap:4px;align-items:center;margin-bottom:4px;text-align:center;font:13px/1.6 ui-monospace,monospace}
+.line b:last-child{font-family:system-ui,sans-serif}.head,small,footer{color:#526477;font:13px/1.5 system-ui,sans-serif}
+small{float:right}button,em{border:0;border-radius:5px;font:bold 14px/28px system-ui,sans-serif;text-align:center}
+button{cursor:pointer;padding:0}button:focus,button:hover{outline:2px solid #142e46;outline-offset:-2px}
+em{display:inline-block;width:24px;line-height:24px;margin-right:4px}
+.ok{background:#d7f2e7;color:#14634f}.calib{background:#ffd7ce;color:#922514}.sync{background:#ffeab1;color:#794900}.missing{background:#e6ebf1;color:#455568}
+nav,ul{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px}
+ul{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid #e1e8ee;color:#44596c}
+strong{color:#193853;margin-right:18px}output{display:block;position:sticky;top:5px;padding:11px 16px;background:#193853;color:white;border-radius:9px;margin-top:16px;font-variant-numeric:tabular-nums}
+@media(max-width:620px){section{padding:12px}strong{display:block}output{font-size:13px}}
+</style>
+<main>
+<header>P3RIOD &nbsp; / &nbsp; DAY 27 &nbsp; / &nbsp; NHÁNH B</header>
+<h1>Chọn frame kiểm tra trên CVAT</h1>
+<p>Mỗi cột là một frame. Chọn ô để xem độ lệch trung vị và số phép ghép của hai nhóm xe.</p>
+<nav><span><em class="ok">·</em>Trong ngưỡng</span><span><em class="calib">C</em>Lệch chung</span>
+<span><em class="sync">S</em>Xe chạy lệch nhiều hơn</span><span><em class="missing">–</em>Thiếu đối chứng</span></nav>
+<output>Chưa chọn ô · Cột bên phải tổng hợp toàn sequence.</output>
+<!--SEQUENCES-->
+<footer>Màu biểu thị từng frame. Nếu cả hai ngưỡng cùng bị vượt, ưu tiên ký hiệu S.
+Mỗi đoạn có cờ camera được đề xuất một frame có cả hai nhóm xe và tỉ lệ vượt ngưỡng lớn nhất.
+Đây là gợi ý kiểm tra, chưa xác nhận nguyên nhân. Cờ cuboid và ID nằm trong các tệp flags.</footer>
+</main>
+<script>
+const detail = document.querySelector('output');
+for (const button of document.querySelectorAll('button')) {
+  for (const event of ['focus','click','mouseenter']) {
+    button.addEventListener(event, () => detail.textContent = button.title);
+  }
+}
+</script>
+</html>

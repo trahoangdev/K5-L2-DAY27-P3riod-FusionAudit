@@ -1,0 +1,59 @@
+import io
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from check_reviews import review
+
+
+class ReviewTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.out = Path(tmp.name)
+        self.log = self.out / "audit_log.csv"
+        self.header = (ROOT / "templates/audit_log.csv").read_text().strip() + "\n"
+        self.visit = "sequence_01,8,4,cam03,P1,calib_step,offset\n"
+        self.log.write_text(self.header + self.visit)
+        flags = (ROOT / "templates/flags.csv").read_text().strip() + "\n"
+        for n in range(1, 5):
+            (self.out / f"flags_{n:02}.csv").write_text(flags)
+        self.flags = self.out / "flags_01.csv"
+        self.flags.write_text(flags + "sequence_01,calib,cam03,,8,19,calib_step,1 deg,yes,no\n")
+
+    def check(self):
+        output = io.StringIO()
+        before = {p: p.read_bytes() for p in self.out.iterdir()}
+        with redirect_stdout(output):
+            issues = review(self.out)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.out.iterdir()})
+        return issues, output.getvalue()
+
+    def test_camera_flag_false_positive(self):
+        issues, output = self.check()
+        self.assertEqual(issues, [])
+        self.assertIn("precision 0/1", output)
+
+    def test_missing_mismatched_and_duplicate_visit(self):
+        for line in ("", self.visit.replace("cam03", "cam05"), self.visit.replace(",8,", ",7,"),
+                     self.visit + self.visit, self.visit.replace("offset", "")):
+            self.log.write_text(self.header + line)
+            self.assertTrue(self.check()[0])
+
+    def test_track_flags_need_matching_id_and_explicit_result(self):
+        self.flags.write_text(self.flags.read_text().splitlines()[0] +
+                              "\nsequence_01,label,,4,8,9,size_drift,25%,yes,yes\n")
+        self.assertFalse(self.check()[0])
+        self.log.write_text(self.header + self.visit.replace(",4,", ",6,"))
+        self.assertTrue(self.check()[0])
+        self.log.write_text(self.header + self.visit)
+        self.flags.write_text(self.flags.read_text().replace("yes,yes", ",yes"))
+        self.assertTrue(self.check()[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

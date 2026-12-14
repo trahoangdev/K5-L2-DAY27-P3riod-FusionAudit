@@ -12,6 +12,7 @@ import argparse
 import csv
 import json
 import math
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -23,6 +24,8 @@ DEFAULTS = {
     "calib_deg": 0.5, "calib_min_frames": 3, "moving_px": 6.0, "moving_speed_ms": 1.0,
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
     "min_points": 10, "match_gate_px": 120,
+    "ground_z_m": -1.8, "ground_tolerance_m": 0.30, "ground_frames": 3,
+    "swap_radius_m": 0.5, "swap_min_jump_m": 3.0,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
 }
@@ -201,6 +204,43 @@ def no_support(ctx):
                 bad.append(row["frame"])
         for start, end in runs(bad, th["no_support_frames"]):
             out.append(flag(ctx, "support", "no_support", f"< {th['min_points']} pts", "", tid, start, end))
+    return out
+
+
+@rule("ground_offset")
+def ground_offset(ctx):
+    """Synthetic lab only: sustained floating or sinking relative to a flat road."""
+    th, out = ctx["th"], []
+    for tid, rows in ctx["tracks"].items():
+        gap = {r["frame"]: r["z"] - r["h"] / 2 - th["ground_z_m"] for r in rows}
+        for sign in (1, -1):
+            bad = [i for i, dz in gap.items() if sign * dz > th["ground_tolerance_m"]]
+            for start, end in runs(bad, th["ground_frames"]):
+                dz = np.median([gap[i] for i in range(start, end + 1)])
+                out.append(flag(ctx, "label", "ground_offset", f"bottom {dz:+.2f} m",
+                                track_id=tid, frame_from=start, frame_to=end))
+    return out
+
+
+@rule("id_swap")
+def id_swap(ctx):
+    """Two distinct IDs jump to each other's previous XY positions in one frame."""
+    th, out = ctx["th"], []
+    jumps = {}
+    for tid, rows in ctx["tracks"].items():
+        for a, b in zip(rows, rows[1:]):
+            if b["frame"] != a["frame"] + 1:
+                continue
+            before, after = (a["x"], a["y"]), (b["x"], b["y"])
+            if math.dist(before, after) >= th["swap_min_jump_m"]:
+                jumps.setdefault(b["frame"], []).append((tid, before, after))
+    for frame, candidates in sorted(jumps.items()):
+        for (a, a0, a1), (b, b0, b1) in combinations(candidates, 2):
+            cross = max(math.dist(a0, b1), math.dist(b0, a1))
+            if cross <= th["swap_radius_m"]:
+                # One event per pair. Keep a single valid ID in the audit column.
+                out.append(flag(ctx, "label", "id_swap", f"peer={b} max_cross={cross:.2f} m",
+                                track_id=a, frame_from=frame - 1, frame_to=frame))
     return out
 
 

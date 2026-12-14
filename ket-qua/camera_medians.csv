@@ -1,0 +1,13 @@
+seq,cam,parked_n,parked_median_px,moving_n,moving_median_px
+sequence_01,cam01,120,2.41,69,2.01
+sequence_01,cam03,80,15.84,69,13.28
+sequence_01,cam05,100,2.44,60,2.15
+sequence_02,cam01,100,1.70,70,2.31
+sequence_02,cam03,60,1.60,71,3.06
+sequence_02,cam05,80,2.07,60,2.50
+sequence_03,cam01,120,2.19,69,1.71
+sequence_03,cam03,80,2.05,69,2.23
+sequence_03,cam05,100,2.08,61,9.59
+sequence_04,cam01,120,2.58,76,2.09
+sequence_04,cam03,60,1.79,76,2.92
+sequence_04,cam05,80,3.08,63,2.31
