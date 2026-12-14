@@ -54,6 +54,48 @@ class ReviewTests(unittest.TestCase):
         self.flags.write_text(self.flags.read_text().replace("yes,yes", ",yes"))
         self.assertTrue(self.check()[0])
 
+    def test_secondary_track_uses_existing_visit_without_extra_budget(self):
+        self.flags.write_text(self.flags.read_text().splitlines()[0] +
+                              "\nsequence_01,label,,6,8,9,implied_speed,84 m/s,yes,yes\n")
+        link = self.out / "review_links.csv"
+        header = "seq,frame,cam,primary_track_id,track_id,rule,finding\n"
+        good = "sequence_01,8,cam03,4,6,implied_speed,both IDs exchanged\n"
+        link.write_text(header + good)
+        issues, output = self.check()
+        self.assertFalse(issues)
+        self.assertIn("1/30", output)
+        self.assertIn("track 6 dùng lượt cam03 F8 của track 4", output)
+        for bad in (good.replace("cam03", "cam01"),
+                    good.replace(",4,6,", ",9,6,"),
+                    good.replace("implied_speed", "id_swap"),
+                    good.replace(",8,", ",11,"),
+                    good.replace("sequence_01", "sequence_03"),
+                    good + good,
+                    good.replace("both IDs exchanged", "")):
+            link.write_text(header + bad)
+            self.assertTrue(self.check()[0])
+
+    def test_links_do_not_set_verdict_or_create_visits(self):
+        self.flags.write_text(self.flags.read_text().splitlines()[0] +
+                              "\nsequence_01,label,,6,8,9,implied_speed,84 m/s,,\n")
+        link = self.out / "review_links.csv"
+        header = "seq,frame,cam,primary_track_id,track_id,rule,finding\n"
+        good = "sequence_01,8,cam03,4,6,implied_speed,both IDs exchanged\n"
+        link.write_text(header + good)
+        issues, output = self.check()
+        self.assertEqual(len(issues), 1)
+        self.assertIn("0/1", output)
+        self.assertIn("1/30", output)
+        self.assertIn("precision chưa tính", output)
+
+    def test_invalid_link_is_reported_even_with_direct_evidence(self):
+        link = self.out / "review_links.csv"
+        header = "seq,frame,cam,primary_track_id,track_id,rule,finding\n"
+        for row in ("4,4,calib_step,self", "4,6,calib_step,camera only",
+                    "4,6,implied_speed,missing flag", "4,6,implied_speed"):
+            link.write_text(header + "sequence_01,8,cam03," + row + "\n")
+            self.assertTrue(any("review_links.csv" in problem for problem in self.check()[0]))
+
 
 if __name__ == "__main__":
     unittest.main()

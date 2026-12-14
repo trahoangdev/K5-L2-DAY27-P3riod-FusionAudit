@@ -4,22 +4,22 @@
 
 ## 1. Đối chiếu cờ nhánh B trên sequence 01–04
 
-Có **9 dòng cờ** từ 8 luật đang bật. `yaw_flip` là đầu ra của `size_drift`. Báo cáo định lượng ban đầu của P4 đối chiếu được 8/8 cờ của sáu luật gốc với số liệu. Hai luật bổ sung của P2 sinh thêm một cờ. Chỉ tính precision theo các cờ đã được người kiểm tra đối chiếu trên CVAT và ghi trong [nhật ký](audit_log.csv).
+Trong **9 dòng cờ** của nhánh B, 8 dòng có kết luận đúng, 0 dòng có kết luận sai và 1 dòng còn nghi vấn. Precision là 8/8 trên phần đã kết luận. `yaw_flip` là đầu ra của `size_drift`. Đã xem cam05 tại F00, F09 và F10, nhưng chưa có kết luận trực quan về `moving_only`, nên không đưa cờ này vào mẫu số.
 
-| Loại cờ | Sequence | Cờ báo | Đã xem CVAT | Đúng | Sai | Precision (đúng/đã xem) | Bằng chứng định lượng và giả thuyết cần kiểm tra |
+| Loại cờ | Sequence | Cờ báo | Có kết luận | Đúng | Sai | Precision (đúng/đã kết luận) | Bằng chứng định lượng và giả thuyết cần kiểm tra |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| `calib_step` | `sequence_01` | 1 | 0 | — | — | — | `cam03` frame `8–19`, trung vị `1.10 deg` (`~18.7–20.5 px`), lỗi calibration (`SNS`) |
-| `moving_only` | `sequence_03` | 1 | 0 | — | — | — | `cam05` frame `0–9`, `moving-static = 9.7 px` (xe đỗ `1.93 px` vs xe chạy `12.48 px`), lỗi đồng bộ (`SNS`/`PRC`) |
-| `size_plausible` | `sequence_04` | 1 | 0 | — | — | — | `track 5` (`Car`) frame `0–19`, `l = 9.50 m, w = 1.77 m, h = 1.50 m` vượt ngưỡng `[3.0, 6.0] m` (`LBL`) |
-| `size_drift` | `sequence_01` | 1 | 0 | — | — | — | `track 3` frame `10–19`, chiều dài nhảy `+25%` từ `4.35 m` lên `5.44 m` (`size_cv = 0.1111`, `LBL`) |
-| `yaw_flip` *(trong `size_drift`)* | `sequence_03` | 1 | 0 | — | — | — | `track 2` frame `6–9`, lật hướng `180.0 deg` (`LBL`) |
-| `implied_speed` | `sequence_03` | 2 | 0 | — | — | — | `track 4` và `track 6` tại frame `11→12` cùng báo `84 m/s`; tọa độ & kích thước tráo hẳn cho nhau (ID swap, `LBL`) |
-| `no_support` | `sequence_04` | 1 | 0 | — | — | — | `track 90` frame `4–11`, `0` điểm LiDAR (`< 10 pts`) và không có detection 2D khớp — box ma (`MDL`/`LBL`) |
+| `calib_step` | `sequence_01` | 1 | 1 | 1 | 0 | 1/1 | `cam03` frame `8–19`, trung vị `1.10 deg` (`~18.7–20.5 px`), lỗi calibration (`SNS`) |
+| `moving_only` | `sequence_03` | 1 | 0 | — | — | — | `cam05` frame `0–9`, `moving-static = 9.7 px` (xe đỗ `1.93 px` vs xe chạy `12.48 px`), nghi lệch đồng bộ, chờ kiểm chứng |
+| `size_plausible` | `sequence_04` | 1 | 1 | 1 | 0 | 1/1 | `track 5` (`Car`) frame `0–19`, `l = 9.50 m, w = 1.77 m, h = 1.50 m` vượt ngưỡng `[3.0, 6.0] m` (`LBL`) |
+| `size_drift` | `sequence_01` | 1 | 1 | 1 | 0 | 1/1 | `track 3` frame `10–19`, chiều dài nhảy `+25%` từ `4.35 m` lên `5.44 m` (`size_cv = 0.1111`, `LBL`) |
+| `yaw_flip` *(trong `size_drift`)* | `sequence_03` | 1 | 1 | 1 | 0 | 1/1 | `track 2` frame `6–9`, lật hướng `180.0 deg` (`LBL`) |
+| `implied_speed` | `sequence_03` | 2 | 2 | 2 | 0 | 2/2 | `track 4` và `track 6` tại frame `11→12` cùng báo `84 m/s`; tọa độ & kích thước tráo hẳn cho nhau (ID swap, `LBL`) |
+| `no_support` | `sequence_04` | 1 | 1 | 1 | 0 | 1/1 | `track 90` frame `4–11`, `0` điểm LiDAR (`< 10 pts`) và không có detection 2D khớp — box ma (`MDL`/`LBL`) |
 | `ground_offset` | 01–04 | 0 | 0 | — | — | — | Không có đáy hộp lệch cùng phía quá 0,30 m trong 3 frame liên tiếp |
-| `id_swap` | 03 | 1 | 0 | — | — | — | F11→12, track 4 và 6. Sau khi ghép chéo hai tâm, sai lệch lớn nhất chỉ 0,10 m |
-| **Tổng** | **01–04** | **9** | **0** | **—** | **—** | **Chưa tính** | Cả chín dòng đang chờ xác nhận |
+| `id_swap` | 03 | 1 | 1 | 1 | 0 | 1/1 | F11→12, track 4 và 6. Sau khi ghép chéo hai tâm, sai lệch lớn nhất chỉ 0,10 m |
+| **Tổng** | **01–04** | **9** | **8** | **8** | **0** | **8/8** | Cam05 còn nghi vấn. Ba cờ về ID cùng chỉ một sự kiện. |
 
-Hai dòng `implied_speed` và một dòng `id_swap` cùng chỉ tới cặp track 4 và 6 ở F11→12. Tính ba cờ khi đánh giá từng luật nhưng chỉ kiểm một sự kiện đổi ID khi tổng hợp nguyên nhân. Các kết luận QC của P4 dựa trên số đo, cần đối chiếu với kết quả kiểm trực quan trước khi bàn giao. Xem [kế hoạch 12 lượt và cách kiểm nhật ký](p2_review.md).
+Hai dòng `implied_speed` và một dòng `id_swap` cùng chỉ tới cặp track 4 và 6 ở F11→12. [Liên kết track 6](review_links.csv) dùng lượt cam03 F12 đã ghi cho track 4 ở dòng 10 của [nhật ký](audit_log.csv). Nhật ký có 13 lượt riêng biệt, gồm 4 lượt cho track 2 seq03, vượt 1 lượt. Xem [bảng đối soát và phân tích cam05](p2_review.md).
 
 ---
 
@@ -58,6 +58,10 @@ Dùng để tách **lệch calibration (`SNS`)** khỏi **lệch đồng bộ th
 ## 4. Tóm tắt phân biệt đồng bộ và calibration
 
 - **Dấu hiệu calibration (`SNS`):** trên `sequence_01`, `cam03` từ frame `8–19`, xe đỗ lệch trung vị **`18.71 px`** và xe chạy lệch trung vị **`20.53 px`** (chênh lệch giữa hai nhóm `+1,82 px`). Góc quy đổi 1,10° lấy từ trung vị độ lệch của toàn bộ xe theo từng frame. Cả hai nhóm đều lệch lớn, nghi thay đổi ngoại tham số từ F08.
-- **Dấu hiệu đồng bộ thời gian (`SNS`/`PRC`):** trên `sequence_03`, `cam05` đoạn frame `0–9`, xe đỗ có độ lệch trung vị **`1.93 px`**, trong khi xe chạy lệch trung vị **`12.48 px`** (chênh lệch **`+10.55 px`**; toàn sequence `0–19` là `2.08 px` vs `9.59 px`, chênh `+7.51 px`). Trung vị theo frame của chênh lệch chạy trừ đỗ là 9,7 px. Hai cách gộp mẫu khác nhau nên số này khác 10,55 px. Chênh lệch gợi ý kiểm tra timestamp giữa `cam05` và LiDAR.
+- **Nghi lệch đồng bộ thời gian (`SNS`/`PRC`):** trên `sequence_03`, `cam05` đoạn frame `0–9`, xe đỗ có độ lệch trung vị **`1.93 px`**, trong khi xe chạy lệch trung vị **`12.48 px`** (chênh lệch **`+10.55 px`**; toàn sequence `0–19` là `2.08 px` vs `9.59 px`, chênh `+7.51 px`). Trung vị theo frame của chênh lệch chạy trừ đỗ là 9,7 px. Hai cách gộp mẫu khác nhau nên số này khác 10,55 px. Chênh lệch gợi ý kiểm tra timestamp giữa `cam05` và LiDAR.
 
 *(Nhánh thực hiện của nhóm là Nhánh B; không áp dụng mục recall của Nhánh C.)*
+
+## Đối soát nhật ký cập nhật bởi P3
+
+Có 13 lượt thật trong audit_log.csv. review_links.csv liên kết track phụ 6 với ảnh cam03 F12 của track chính 4, không tăng lượt. 8/9 dòng đã xác nhận đúng theo P1, P3 và P4, precision trên phần đã xem là 8/8. Không suy ra recall hoặc độ chính xác toàn bộ dữ liệu. moving_only giữ trống checked/correct, nghi vấn đồng bộ cần xác minh hình chiếu và timestamp. Track 2 vượt giới hạn một lượt, checkpoint flags chưa đạt.

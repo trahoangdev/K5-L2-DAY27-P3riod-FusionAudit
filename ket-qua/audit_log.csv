@@ -1,1 +1,14 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_03,0,7,cam05,P3,"Kiem tra moving_only, doi chieu xe do track 3","Long thay track 7 dich ve truoc, track 3 giu nguyen; Nghi van lech dong bo: moving-static median 9.7px tai F0-9, xe chay 12.5px va xe do 1.9px; chua xac nhan truc quan; can doi chieu duong chieu cuboid voi khoi mau cung frame va timestamp camera-LiDAR"
+sequence_03,9,7,cam05,P3,"Kiem tra moving_only, doi chieu xe do track 3","Long thay track 7 dich ve truoc, track 3 giu nguyen; Nghi van lech dong bo: moving-static median 9.7px tai F0-9, xe chay 12.5px va xe do 1.9px; chua xac nhan truc quan; can doi chieu duong chieu cuboid voi khoi mau cung frame va timestamp camera-LiDAR"
+sequence_03,10,7,cam05,P3,"Kiem tra moving_only, doi chieu xe do track 3","Long thay track 7 dich ve truoc, track 3 giu nguyen; Nghi van lech dong bo: moving-static median 9.7px tai F0-9, xe chay 12.5px va xe do 1.9px; chua xac nhan truc quan; can doi chieu duong chieu cuboid voi khoi mau cung frame va timestamp camera-LiDAR"
+sequence_03,5,2,cam01,P3,Kiem tra yaw_flip va hai phia khoang co,"Long bao doi dau tai frame 6, giu den 9, doi lai tai 10; frame 5 la moc doi chieu"
+sequence_03,6,2,cam01,P3,Kiem tra yaw_flip va hai phia khoang co,"Long bao doi dau tai frame 6, giu den 9, doi lai tai 10; frame 5 la moc doi chieu"
+sequence_03,9,2,cam01,P3,Kiem tra yaw_flip va hai phia khoang co,"Long bao doi dau tai frame 6, giu den 9, doi lai tai 10; frame 5 la moc doi chieu"
+sequence_03,10,2,cam01,P3,Kiem tra yaw_flip va hai phia khoang co,"Long bao doi dau tai frame 6, giu den 9, doi lai tai 10; frame 5 la moc doi chieu"
+sequence_03,11,4,cam03,P3,Kiem tra implied_speed cua track 4 va 6,Long xac nhan track 4 va 6 doi ID tai frame 12 khi doi chieu voi 11
+sequence_03,12,4,cam03,P3,Kiem tra implied_speed cua track 4 va 6,Long xac nhan track 4 va 6 doi ID tai frame 12 khi doi chieu voi 11
+sequence_04,0,5,cam01,P4,size_plausible l=9.50m,"Dung (LBL): cuboid Car bi ve dai gap doi than xe (9.50m), lech chieu ~9.3px tren cam01"
+sequence_04,4,90,cam01,P4,no_support <10 pts,"Dung (MDL/LBL): box ma 0 diem LiDAR, khong co xe trong khung hinh cam01"
+sequence_01,10,4,cam03,P1,Kiem co calib_step cam03 f8-19 (1.10 deg),Dung (SNS): ca xe do track 4 (19.8 px) va xe chay cung lech dong loat tren cam03 trong khi cuboid van om khit diem LiDAR
+sequence_01,12,3,cam01,P1,Kiem co size_drift track 3 f10-19 (+25%),"Dung (LBL): cuboid track 3 keo dai ra khoi than xe so voi f0-9 (l=4.35->5.44 m, size_cv=0.1111) trong khi cum diem LiDAR khong doi"

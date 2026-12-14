@@ -10,18 +10,18 @@
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
 - Đề xuất giữ `moving_speed_ms = 1,0` m/s. Trong 41 track thực hành, 25 track có vận tốc trung vị tối đa 0,75 m/s, 16 track còn lại đạt ít nhất 6,77 m/s.
-- Đối chiếu CVAT đang chờ xác nhận. Sequence 02 trên máy P2 có 0 cờ. Ứng viên để xem cùng P3 là cặp track 4 và 6 của sequence 03 ở frame 11–12. Chưa ghi đúng/sai.
-- Điểm cần xem lại từ số liệu là cách đọc vận tốc. Hai track 4 và 6 có vận tốc trung vị chỉ 0,55 và 0,45 m/s, nhưng từng track nhảy hơn 8,44 m trong 0,1 giây. Khi đổi chéo hai ID, sai lệch lớn nhất chỉ 0,10 m. Vì vậy cần kiểm tra giả thuyết đổi ID trước khi kết luận xe chạy quá nhanh.
+- Sequence 02 trên máy P2 có 0 cờ. Với sequence 03, P2 đối chiếu số liệu với quan sát của P3 ở cam03 F11–12. P3 ghi nhận cả hai ID đổi xe và P4 xác nhận cùng kết luận. P2 dùng lại bằng chứng này cho track 6, không mở thêm ảnh.
+- Vận tốc trung vị của track 4 và 6 chỉ 0,55 và 0,45 m/s. Tại F11→12, vận tốc tức thời lại đạt 84,46 và 84,44 m/s. Sau khi ghép chéo, hai tâm chỉ cách vị trí cũ 0,099 và 0,061 m, cả ba kích thước đều khớp. Vì vậy kết luận là đổi ID (LBL).
 - Để phân biệt hai lỗi, so nhóm đỗ và nhóm chạy trong cùng frame. Ở seq01 cam03 F08, hai trung vị lần lượt là 19,09 và 22,17 px, nghi hiệu chuẩn. Ở seq03 cam05 F03, hai giá trị là 1,71 và 15,50 px, nghi lệch thời gian.
 
 ## 3. Bằng chứng
 
 - Trên máy P2, CVAT 2.85.0 đã nhận task `D27-P3RIOD-seq02` (#56, job #64) qua chức năng tạo task từ bản sao lưu. Đã đối chiếu 20 frame, đủ 60/60 cặp ma trận camera khớp gói nhập và 200/200 cuboid khớp frame, ID, vị trí, hướng và kích thước trong dữ liệu nguồn. Bước kiểm tra dữ liệu nhập này dùng 0 lượt ảnh.
 - Hai luật bổ sung trong [bộ kiểm định](../../scripts/fusion_checks_l2.py) là `ground_offset` và `id_swap`. Các trường hợp thử nằm trong [test_branch_b.py](../../tests/test_branch_b.py).
-- Bốn bảng `track_health` và [ngưỡng đề xuất](../../ket-qua/thresholds.yaml) dùng cho lần chạy thực hành. [Cờ seq03](../../ket-qua/flags_03.csv) dòng 4–6 cùng mô tả một lần chuyển frame. Cần tránh đếm ba lần cùng một sự kiện.
+- Bốn bảng `track_health` và [ngưỡng P1 đã rà soát](../../ket-qua/thresholds.yaml) dùng cho lần chạy thực hành. [Cờ seq03](../../ket-qua/flags_03.csv) dòng 4–6 cùng mô tả một lần chuyển frame. Cần tránh đếm ba lần cùng một sự kiện.
 - [Bảng trung vị](../../ket-qua/camera_medians.csv) có 12 dòng số liệu. [Công cụ chọn frame](../../ket-qua/tinh-nang/fusion_triage.py) chỉ dùng số liệu sequence 01–04.
-- [Đề xuất 12 lượt đối chiếu và ghi chú slide 2, 4](../../ket-qua/p2_review.md). [Công cụ soát nhật ký](../../scripts/check_reviews.py) kiểm tra các cờ đã đánh dấu và đếm số cờ có dòng nhật ký khớp.
-- Có dùng Codex hỗ trợ lập trình và tổng hợp số liệu. Đã chạy kiểm thử với dữ liệu giả và đối chiếu các bước nhảy với tọa độ từng frame. Phần xác nhận trực quan và holdout còn chờ nhóm thực hiện.
+- [Đối soát 13 lượt và ghi chú slide 2, 4](../../ket-qua/p2_review.md). [Công cụ soát nhật ký](../../scripts/check_reviews.py) kiểm tra các cờ đã đánh dấu và đếm số cờ có dòng nhật ký khớp.
+- Có dùng Codex hỗ trợ lập trình và tổng hợp số liệu. Đã chạy kiểm thử với dữ liệu giả và đối chiếu các bước nhảy với tọa độ từng frame. Tám trong chín cờ đã có kết luận, cả tám đều đúng theo nhật ký. Cờ moving_only của seq03 cam05 còn chờ kiểm chứng. P2 chưa chạy seq05 và đang chờ Coach hướng dẫn về kết quả đã có trên main trước khi khóa tag.
 
 ## 4. Exit ticket (3 câu)
 

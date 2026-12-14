@@ -1,0 +1,2 @@
+seq,frame,cam,primary_track_id,track_id,rule,finding
+sequence_03,12,cam03,4,6,implied_speed,"Long xac nhan hai ID 4 va 6 doi xe tai F12 khi doi chieu F11; cung anh da ghi trong audit_log, khong phai luot moi"
