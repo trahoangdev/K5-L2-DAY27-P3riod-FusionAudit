@@ -1,13 +1,15 @@
 import io
+import subprocess
 import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_reviews import review
+from check_reviews import before_holdout, plan_view, review
 
 
 class ReviewTests(unittest.TestCase):
@@ -37,6 +39,45 @@ class ReviewTests(unittest.TestCase):
         issues, output = self.check()
         self.assertEqual(issues, [])
         self.assertIn("precision 0/1", output)
+
+    def test_view_budget_counts_images_not_flags(self):
+        self.log.write_text(self.header + "".join(
+            f"sequence_03,{f},2,cam01,P3,yaw_flip,observed\n" for f in (5, 6, 9)))
+        before = self.log.read_bytes()
+        with redirect_stdout(io.StringIO()):
+            self.assertFalse(plan_view(self.out, "sequence_03", "cam01", "09", "2"))
+            self.assertFalse(plan_view(self.out, "sequence_03", "cam01", "09", "4"))
+            for cam, frame in (("cam01", "10"), ("cam03", "9")):
+                issues = plan_view(self.out, "sequence_03", cam, frame, "02")
+                self.assertIn("4/3", issues[0])
+            self.assertFalse(plan_view(self.out, "sequence_04", "cam01", "10", "2"))
+        self.assertEqual(before, self.log.read_bytes())
+
+    def test_sequence_and_group_budgets_are_independent(self):
+        self.log.write_text(self.header + "".join(
+            f"sequence_0{s},{f},{f},cam01,P1,check,observed\n"
+            for s in (1, 2, 3) for f in range(10)))
+        with redirect_stdout(io.StringIO()):
+            issues = plan_view(self.out, "sequence_03", "cam01", "10", "10")
+            self.assertIn("11/10", issues[0])
+            self.assertIn("31/30", issues[1])
+            self.assertEqual(len(plan_view(self.out, "sequence_04", "cam01", "10", "10")), 1)
+
+    @patch("check_reviews.check_submission", return_value=[])
+    @patch("check_reviews.subprocess.run")
+    def test_before_holdout_reports_history_even_without_local_csv(self, run, check):
+        run.side_effect = [subprocess.CompletedProcess([], 0, b"abc123\n"),
+                           subprocess.CompletedProcess([], 1)]
+        issues = before_holdout(self.out)
+        self.assertIn("flags_holdout.csv", issues[0])
+        self.assertIn("lock-d27", issues[1])
+        check.assert_called_once_with(self.out / "ket-qua", "flags", root=self.out)
+
+    @patch("check_reviews.check_submission", return_value=[])
+    @patch("check_reviews.subprocess.run")
+    def test_before_holdout_detects_changed_files(self, run, check):
+        run.side_effect = [subprocess.CompletedProcess([], code, b"") for code in (0, 0, 0, 0, 1)]
+        self.assertIn("chưa khớp", before_holdout(self.out)[0])
 
     def test_missing_mismatched_and_duplicate_visit(self):
         for line in ("", self.visit.replace("cam03", "cam05"), self.visit.replace(",8,", ",7,"),

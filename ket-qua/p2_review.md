@@ -60,7 +60,20 @@ python scripts/check_reviews.py
 python -m labkit --checkpoint flags
 ```
 
-Lệnh đầu xác nhận đủ nhật ký cho 9/9 cờ, precision 9/9. Lệnh sau vẫn báo track 2 của seq03 vượt một lượt.
+Hai lệnh đều trả mã 1 vì track 2 của seq03 vượt một lượt. Lệnh đầu còn đối chiếu từng cờ với bằng chứng và ghi nhận precision 9/9. Kết quả phân loại và việc tuân thủ quỹ lượt xem là hai tiêu chí riêng.
+
+### Trước khi mở ảnh hoặc chạy holdout
+
+P3 có thể kiểm tra một ảnh dự kiến theo thứ tự sequence, camera, frame và track. Ví dụ sau dùng F10 đã ghi trong nhật ký.
+
+```powershell
+python scripts/check_reviews.py --plan-view sequence_03 cam01 10 2
+python scripts/check_reviews.py --before-holdout
+```
+
+- Lệnh đầu nhận ra ảnh đã mở và báo chi phí thêm là 0 lượt. Với ảnh mới, công cụ tính trước cả ba hạn mức. Nếu nhật ký đã có vi phạm, mã thoát vẫn là 1 ngay cả khi xem lại ảnh cũ.
+- Lệnh sau kiểm tra mốc T3, tag cục bộ, các tệp đã khóa và sự hiện diện của `flags_holdout.csv` trong thư mục hoặc lịch sử Git mà máy hiện có. Tại bản đối soát này, T3 chưa đạt, chưa có tag và đã có kết quả trước khóa.
+- Cả hai lệnh chỉ đọc. Chúng không mở CVAT, chạy bộ phát hiện, sửa nhật ký hay chặn thao tác trực tiếp ở công cụ khác. Cần đối chiếu lịch sử trên máy các thành viên và tag trên GitHub trước khi quyết định chạy.
 
 ## Ghi chú trình bày
 

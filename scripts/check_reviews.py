@@ -1,13 +1,73 @@
 """Đối chiếu cờ thực hành với nhật ký CVAT. Chỉ đọc, không tự gán đúng/sai."""
 import argparse
 import csv
+import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
+from labkit.__main__ import BUDGET, CHECKPOINTS, PER_SEQ, PER_TRACK, check_audit, check_submission
 
 
 def rows(path):
     with path.open(encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle, strict=True))
+
+
+def plan_view(out, seq, camera, frame, track):
+    """Estimate the cost of one image without opening CVAT or writing a visit."""
+    if seq not in {f"sequence_{i:02}" for i in range(1, 6)} or camera not in {"cam01", "cam03", "cam05"}:
+        raise ValueError("Dùng sequence_01 đến sequence_05 và cam01, cam03 hoặc cam05.")
+    if not frame.isdecimal() or not track.isdecimal():
+        raise ValueError("Frame và track phải là số nguyên không âm.")
+    frame, track = int(frame), int(track)
+    visits = rows(out / "audit_log.csv")
+    same_seq = [v for v in visits if v["seq"] == seq]
+    for v in same_seq:
+        if v["cam"] == camera and int(v["frame"]) == frame:
+            print(f"Ảnh đã ghi cho track {v['track_id']}. Xem lại tốn 0 lượt, không thêm dòng.")
+            return []
+
+    related = [v for v in same_seq if int(v["track_id"]) == track]
+    limits = [(f"{seq} track {track}", len(related), PER_TRACK),
+              (seq, len(same_seq), PER_SEQ), ("Nhóm", len(visits), BUDGET)]
+    if related:
+        print("Đã xem", ", ".join(f"{v['cam']} F{int(v['frame']):02}" for v in related))
+    print("Nếu mở ảnh mới:", " · ".join(f"{k} {n+1}/{cap}" for k, n, cap in limits))
+    return [f"Không mở ảnh mới. {k} sẽ vượt hạn mức ({n+1}/{cap})."
+            for k, n, cap in limits if n + 1 > cap]
+
+
+def before_holdout(root):
+    """Inspect local Git state only. Never load sequence_05 or run the detector."""
+    out = root / "ket-qua"
+    issues = check_submission(out, "flags", root=root)
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=root, capture_output=True, check=False)
+
+    result = "ket-qua/flags_holdout.csv"
+    history = git("log", "--all", "-1", "--format=%h", "--", result)
+    if history.returncode:
+        issues.append("Không đọc được lịch sử Git của kết quả holdout.")
+    if (root / result).exists() or history.stdout.strip():
+        issues.append("Đã có flags_holdout.csv trong thư mục hoặc lịch sử Git. Không chạy lại.")
+    tag = "refs/tags/lock-d27"
+    files = ["TEAM.md", "scripts/fusion_checks_l2.py", "scripts/day27_geometry.py"]
+    files.extend("ket-qua/" + f for cp in ("thresholds", "flags") for f in CHECKPOINTS[cp])
+    if git("rev-parse", "--verify", "--quiet", tag + "^{commit}").returncode:
+        issues.append("Thiếu tag lock-d27 tại máy này.")
+    elif git("merge-base", "--is-ancestor", tag, "HEAD").returncode:
+        issues.append("Tag lock-d27 không thuộc lịch sử nhánh hiện tại.")
+    elif (git("ls-files", "--error-unmatch", "--", *files).returncode
+          or git("diff", "--quiet", tag, "--", *files).returncode):
+        issues.append("Hồ sơ T1–T3 hoặc mã kiểm định chưa khớp với lock-d27.")
+    if not issues:
+        print("Đã kiểm tra cục bộ. Cần đối chiếu tag trên origin và lịch sử chạy của nhóm.")
+    return issues
 
 
 def matches(flag, visit):
@@ -97,7 +157,7 @@ def review(out):
 
     for i in sorted(links.keys() - matched_links):
         issues.append(f"review_links.csv dòng {i} không khớp cờ theo track, luật và khoảng frame.")
-    print(f"Nhật ký có {len(usable)}/30 lượt riêng biệt đủ trường.")
+    print(f"Nhật ký có {len(usable)}/{BUDGET} lượt riêng biệt đủ trường.")
     reviewed = sum(checked.values())
     precision = f"{sum(correct.values())}/{reviewed}" if reviewed else "chưa tính"
     print(f"Đã kết luận {reviewed}/{sum(total.values())} cờ, precision {precision}.")
@@ -112,12 +172,26 @@ def review(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parents[1] / "ket-qua")
+    parser.add_argument("--out-dir", type=Path)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--plan-view", nargs=4, metavar=("SEQ", "CAM", "FRAME", "TRACK"),
+                       help="Tính quỹ trước khi mở một ảnh, không thay đổi nhật ký.")
+    modes.add_argument("--before-holdout", action="store_true",
+                       help="Kiểm tra T3, tag và lịch sử kết quả tại repo hiện tại.")
+    args = parser.parse_args()
+    out = args.out_dir or ROOT / "ket-qua"
     try:
-        issues = review(parser.parse_args().out_dir)
+        if args.before_holdout:
+            if args.out_dir:
+                parser.error("--before-holdout chỉ kiểm tra ket-qua/ của repo.")
+            issues = before_holdout(ROOT)
+        else:
+            issues = plan_view(out, *args.plan_view) if args.plan_view else review(out)
+            check_audit(out, issues)
     except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
         parser.error(str(exc))
     for issue in issues:
         print(f"- {issue}")
-    print("Đọc lại reason/finding để xác nhận nội dung. Dùng labkit để kiểm quỹ và cấu trúc.")
+    if not args.before_holdout and not args.plan_view:
+        print("Đọc lại reason/finding để xác nhận nội dung. Dùng labkit để kiểm tra toàn bộ hồ sơ.")
     raise SystemExit(int(bool(issues)))
