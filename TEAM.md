@@ -24,9 +24,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ đề xuất đối chiếu trên cam01 là track 1. Vận tốc trung vị 0,58 m/s, có 371 điểm LiDAR trong hộp sau lọc nền, tâm hình chiếu cách detection 2D 0,96 px.
+- Xe chạy đề xuất đối chiếu trên cam01 là track 7. Vận tốc trung vị 13,05 m/s, có 380 điểm LiDAR trong hộp sau lọc nền, tâm hình chiếu cách detection 2D 0,78 px.
+- **Chờ P1 xác nhận trực tiếp trên CVAT.** Số liệu hai track chưa cho thấy bất đồng rõ giữa cuboid, điểm LiDAR và detection mô phỏng. Nhóm cần xem ảnh thật của frame 0 để kết luận về ba nhân chứng.
 
 ## Cá nhân
 

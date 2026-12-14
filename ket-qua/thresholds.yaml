@@ -1,0 +1,19 @@
+# P2 đề xuất cho P1 rà soát trên sequence 01–04 trước lock-d27.
+# Giữ các ngưỡng gốc của lab, thêm hai luật nhánh B.
+calib_deg: 0.5          # Tiêu chí lô, không đổi.
+calib_min_frames: 3     # lý do: cam03 seq01 vượt 0,5° suốt 12 frame, cam05 seq03 có chênh lệch kéo dài 10 frame. 3 frame lọc nhiễu ngắn.
+moving_px: 6.0          # lý do: chênh trung vị chạy trừ đỗ cao nhất seq02 là 4,48 px, đoạn cam05 seq03 frame 0–9 có trung vị 9,7 px.
+moving_speed_ms: 1.0    # lý do: vận tốc trung vị track tách thành 25 track ≤ 0,75 và 16 track ≥ 6,77 m/s.
+size_cv: 0.05           # lý do: 40/41 track có CV ≤ 0,021, track 3 seq01 đạt 0,1111. Luật dùng 2×0,05 = 10% so với 3 frame đầu.
+yaw_jump_deg: 120       # lý do: 40/41 track có bước yaw lớn nhất 0°, track 2 seq03 có bước 180°. Chỉ bắt thay đổi hướng lớn.
+v_max_car_ms: 50        # lý do: 765/767 bước liên tiếp ≤ 14,07 m/s, hai bước còn lại trên 84 m/s. Dùng tốc độ từng bước để bắt nhảy ID.
+no_support_frames: 3    # lý do: track 90 seq04 thiếu điểm 8 frame liên tiếp. 3 frame loại trừ mất điểm thoáng qua 1–2 frame.
+min_points: 10          # 8/808 hộp có 0 điểm sau lọc nền, 800 hộp còn lại có ít nhất 336 điểm.
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+ground_z_m: -1.8        # Mặt đường phẳng của gói mô phỏng.
+ground_tolerance_m: 0.30 # Độ lệch tuyệt đối lớn nhất trên tập thực hành là 0,101 m (làm tròn lên).
+ground_frames: 3        # Yêu cầu lệch cùng phía trong 3 frame liên tiếp.
+swap_min_jump_m: 3.0    # Trong 0,1 s, các bước thông thường dài tối đa 1,41 m. Chỉ xét cặp cùng nhảy xa.
+swap_radius_m: 0.5      # Cả hai tâm mới phải gần vị trí cũ của nhau trong nửa mét.
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, ground_offset, id_swap]
