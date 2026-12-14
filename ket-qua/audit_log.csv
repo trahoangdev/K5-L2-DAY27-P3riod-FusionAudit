@@ -10,5 +10,5 @@ sequence_03,11,4,cam03,P3,Kiem tra implied_speed cua track 4 va 6,Long xac nhan 
 sequence_03,12,4,cam03,P3,Kiem tra implied_speed cua track 4 va 6,Long xac nhan track 4 va 6 doi ID tai frame 12 khi doi chieu voi 11
 sequence_04,0,5,cam01,P4,size_plausible l=9.50m,"Dung (LBL): cuboid Car bi ve dai gap doi than xe (9.50m), lech chieu ~9.3px tren cam01"
 sequence_04,4,90,cam01,P4,no_support <10 pts,"Dung (MDL/LBL): box ma 0 diem LiDAR, khong co xe trong khung hinh cam01"
-sequence_01,10,4,cam03,P1,"Kiem tra calib_step 1.10 deg, doi chieu xe do va xe chay","Dung (SNS), theo bao cao P1: xe do track 4 lech 19.80 px, xe chay track 7/8 lech 11.84-20.53 px; ca hai nhom bi doi dong loat sang mot ben"
-sequence_01,12,3,cam01,P1,"Kiem tra size_drift +25%, size_cv=0.1111","Dung (LBL), theo bao cao P1: cuboid keo dai ra khoi than xe; chieu dai tang tu 4.35 m len 5.44 m so voi F0-9"
+sequence_01,10,4,cam03,P1,Kiem co calib_step cam03 f8-19 (1.10 deg),Dung (SNS): ca xe do track 4 (19.8 px) va xe chay cung lech dong loat tren cam03 trong khi cuboid van om khit diem LiDAR
+sequence_01,12,3,cam01,P1,Kiem co size_drift track 3 f10-19 (+25%),"Dung (LBL): cuboid track 3 keo dai ra khoi than xe so voi f0-9 (l=4.35->5.44 m, size_cv=0.1111) trong khi cum diem LiDAR khong doi"
