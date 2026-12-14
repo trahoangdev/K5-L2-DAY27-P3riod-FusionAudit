@@ -35,12 +35,12 @@ slide(2,'P2','Sequence 03 • Bằng chứng từ Long',[
 ('Yaw   /   track 2','Đảo đầu ở frame 6–9. Đến frame 10 đổi trở lại.'),
 ('ID   /   track 4 và 6','Long xác nhận hai ID đổi xe tại frame 12.'),
 ('04   /   P4 xác nhận','Track 5 dài 9,50 m. Track 90 không có xe, 0 điểm.')],
-'13 lượt. Đã xác nhận 8/9 cờ; track 2 vượt giới hạn một lượt.',
+'13 lượt. Đã xác nhận 9/9 cờ; track 2 vượt giới hạn một lượt.',
 'report/team/p3_evidence.md   /   Quan sát do Long báo từ Job 17')
 slide(3,'P4','Xe đỗ giúp phân biệt hai kiểu lệch',[
 ('01   /   cam03   /   8–19','Xe đỗ 18,7 px     •     Xe chạy 20,5 px'),
 ('03   /   cam05   /   0–9','Xe đỗ   1,9 px     •     Xe chạy 12,5 px'),
-('Giả thuyết','Cam05 cần xác nhận hộp lệch xe, tách khỏi xe đang chạy.')],
+('P3 xác nhận','moving_only đúng theo F00, F09, F10 đã xem.')],
 'Track 7 còn sai số 6,25 px ở frame 10 và 4,18 px ở frame 19.',
 'load_context → residuals   /   chia nhóm tại 1 m/s   /   báo cáo nhóm, mục 2')
 slide(4,'P2','Sequence 05 chưa được chạy',[
@@ -53,6 +53,6 @@ slide(5,'P3 + P4','Điều kiện để ra quyết định bàn giao',[
 ('Release','Số đo đạt ngưỡng và lượt xem xác nhận không có lỗi.'),
 ('Hold','Thiếu bằng chứng. Ghi rõ camera, frame và phép kiểm còn thiếu.'),
 ('Rework','Xác nhận lỗi, khoanh vùng ảnh hưởng và nêu cách kiểm lại.')],
-'P4 ghi Rework cam05. P3 còn nghi vấn, cần thống nhất bằng chứng.',
+'P3 chốt cam05. P4 chốt mã nguyên nhân và điều kiện kiểm lại.',
 'README.md   /   CHECKPOINTS.md   /   quyết định cuối chờ qc6.csv và decision.md')
 c.save()

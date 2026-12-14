@@ -66,4 +66,12 @@ Nhánh review đã tích hợp main và P2. Đã cập nhật 5 dòng cờ thàn
 
 ## Trạng thái mới nhất
 
-13 lượt, còn 17. 8/9 cờ yes/yes. Liên kết bằng chứng track 6 tại review_links.csv đã được công cụ kiểm tra hỗ trợ, không tạo lượt mới. Chỉ còn moving_only chưa xác nhận. Các đề xuất chờ track 6 ở phần lịch sử phía trên đã được xử lý. Kết quả bộ test và kiểm tra được ghi trong report/team/p3_status.md.
+13 lượt, còn 17. 9/9 cờ yes/yes. Liên kết bằng chứng track 6 tại review_links.csv đã được công cụ kiểm tra hỗ trợ, không tạo lượt mới. Chỉ còn moving_only chưa xác nhận. Các đề xuất chờ track 6 ở phần lịch sử phía trên đã được xử lý. Kết quả bộ test và kiểm tra được ghi trong report/team/p3_status.md.
+
+## Xác nhận bổ sung moving_only của P3
+
+Long yêu cầu chốt cờ moving_only cam05 sequence 03 dựa trên ba lượt F00, F09, F10 đã xem. Đã cập nhật checked=yes, correct=yes. F00 và F09 thuộc khoảng cờ 0–9, F10 là đối chiếu sau khoảng cờ. Cơ sở định lượng là chênh lệch trung vị theo frame 9,7 px, xe chạy 12,5 px và xe đỗ 1,9 px theo cách gộp nhóm. Không suy ra sai số bằng 0 ở F10. Xác nhận này do P3 cung cấp, không phải AI tự xác minh trực quan thêm hoặc đo được độ trễ timestamp.
+
+Hiện 9/9 dòng cờ được xác nhận đúng, precision phần đã xem 9/9, không có cờ sai đã quan sát và không có cơ sở tính recall. Chín dòng tương ứng bảy sự kiện. Nhật ký vẫn 13/30 lượt, còn 17, không phát sinh lượt mới. SNS/PRC là nguyên nhân đồng bộ đề xuất, P4 chốt mã cuối và điều kiện kiểm lại.
+
+Checkpoint flags vẫn còn lỗi track 2 dùng 4 lượt, vượt giới hạn 3. Chưa khóa tag hoặc chạy sequence 05. Trạng thái xác nhận này thay thế các ghi chú nghi vấn/chờ xác nhận moving_only trong các phần lịch sử phía trên.

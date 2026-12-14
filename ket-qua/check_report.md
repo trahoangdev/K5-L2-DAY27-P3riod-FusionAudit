@@ -9,7 +9,7 @@ Có **9 dòng cờ** từ 8 luật đang bật. `yaw_flip` là đầu ra của `
 | Loại cờ | Sequence | Cờ báo | Đã xem CVAT | Đúng | Sai | Precision (đúng/đã xem) | Bằng chứng định lượng và giả thuyết cần kiểm tra |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | `calib_step` | `sequence_01` | 1 | 1 | 1 | 0 | 1/1 | `cam03` frame `8–19`, trung vị `1.10 deg` (`~18.7–20.5 px`), lỗi calibration (`SNS`) |
-| `moving_only` | `sequence_03` | 1 | 0 | — | — | — | `cam05` frame `0–9`, `moving-static = 9.7 px` (xe đỗ `1.93 px` vs xe chạy `12.48 px`), lỗi đồng bộ (`SNS`/`PRC`) |
+| `moving_only` | `sequence_03` | 1 | 1 | 1 | 0 | 1/1 | `cam05` frame `0–9`, `moving-static = 9.7 px` (xe đỗ `1.93 px` vs xe chạy `12.48 px`), lỗi đồng bộ (`SNS`/`PRC`) |
 | `size_plausible` | `sequence_04` | 1 | 1 | 1 | 0 | 1/1 | `track 5` (`Car`) frame `0–19`, `l = 9.50 m, w = 1.77 m, h = 1.50 m` vượt ngưỡng `[3.0, 6.0] m` (`LBL`) |
 | `size_drift` | `sequence_01` | 1 | 1 | 1 | 0 | 1/1 | `track 3` frame `10–19`, chiều dài nhảy `+25%` từ `4.35 m` lên `5.44 m` (`size_cv = 0.1111`, `LBL`) |
 | `yaw_flip` *(trong `size_drift`)* | `sequence_03` | 1 | 1 | 1 | 0 | 1/1 | `track 2` frame `6–9`, lật hướng `180.0 deg` (`LBL`) |
@@ -17,7 +17,7 @@ Có **9 dòng cờ** từ 8 luật đang bật. `yaw_flip` là đầu ra của `
 | `no_support` | `sequence_04` | 1 | 1 | 1 | 0 | 1/1 | `track 90` frame `4–11`, `0` điểm LiDAR (`< 10 pts`) và không có detection 2D khớp — box ma (`MDL`/`LBL`) |
 | `ground_offset` | 01–04 | 0 | 0 | — | — | — | Không có đáy hộp lệch cùng phía quá 0,30 m trong 3 frame liên tiếp |
 | `id_swap` | 03 | 1 | 1 | 1 | 0 | 1/1 | F11→12, track 4 và 6. Sau khi ghép chéo hai tâm, sai lệch lớn nhất chỉ 0,10 m |
-| **Tổng** | **01–04** | **9** | **8** | **8** | **0** | **8/8** | Cam05 moving_only chưa xác nhận; 3 cờ đổi ID là cùng một sự kiện |
+| **Tổng** | **01–04** | **9** | **9** | **9** | **0** | **9/9** | P3 chốt cam05 theo F00/F09/F10; 3 cờ đổi ID là cùng một sự kiện |
 
 Hai dòng `implied_speed` và một dòng `id_swap` cùng chỉ tới cặp track 4 và 6 ở F11→12. Tính ba cờ khi đánh giá từng luật nhưng chỉ kiểm một sự kiện đổi ID khi tổng hợp nguyên nhân. Các kết luận QC của P4 dựa trên số đo, cần đối chiếu với kết quả kiểm trực quan trước khi bàn giao. Xem [kế hoạch 12 lượt và cách kiểm nhật ký](p2_review.md).
 
@@ -65,3 +65,11 @@ Dùng để tách **lệch calibration (`SNS`)** khỏi **lệch đồng bộ th
 ## Đối soát nhật ký cập nhật bởi P3
 
 Có 13 lượt thật trong audit_log.csv. review_links.csv liên kết track phụ 6 với ảnh cam03 F12 của track chính 4, không tăng lượt. 8/9 dòng đã xác nhận đúng theo P1, P3 và P4, precision trên phần đã xem là 8/8. Không suy ra recall hoặc độ chính xác toàn bộ dữ liệu. moving_only giữ trống checked/correct, nghi vấn đồng bộ cần xác minh hình chiếu và timestamp. Track 2 vượt giới hạn một lượt, checkpoint flags chưa đạt.
+
+## Xác nhận bổ sung moving_only của P3
+
+Long yêu cầu chốt cờ moving_only cam05 sequence 03 dựa trên ba lượt F00, F09, F10 đã xem. Đã cập nhật checked=yes, correct=yes. F00 và F09 thuộc khoảng cờ 0–9, F10 là đối chiếu sau khoảng cờ. Cơ sở định lượng là chênh lệch trung vị theo frame 9,7 px, xe chạy 12,5 px và xe đỗ 1,9 px theo cách gộp nhóm. Không suy ra sai số bằng 0 ở F10. Xác nhận này do P3 cung cấp, không phải AI tự xác minh trực quan thêm hoặc đo được độ trễ timestamp.
+
+Hiện 9/9 dòng cờ được xác nhận đúng, precision phần đã xem 9/9, không có cờ sai đã quan sát và không có cơ sở tính recall. Chín dòng tương ứng bảy sự kiện. Nhật ký vẫn 13/30 lượt, còn 17, không phát sinh lượt mới. SNS/PRC là nguyên nhân đồng bộ đề xuất, P4 chốt mã cuối và điều kiện kiểm lại.
+
+Checkpoint flags vẫn còn lỗi track 2 dùng 4 lượt, vượt giới hạn 3. Chưa khóa tag hoặc chạy sequence 05. Trạng thái xác nhận này thay thế các ghi chú nghi vấn/chờ xác nhận moving_only trong các phần lịch sử phía trên.

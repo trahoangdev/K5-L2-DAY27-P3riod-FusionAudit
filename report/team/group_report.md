@@ -40,4 +40,12 @@ AI hỗ trợ mã, số liệu, tài liệu và đã mở lại cam05 F0/F9 theo
 
 Xem p3_evidence.md và p3_p2_handoff.md cho lịch sử và chi tiết. Trạng thái hiện tại trong báo cáo này được ưu tiên so với các bản nháp trước.
 
-P1 xác nhận cuboid vẫn ôm điểm LiDAR khi cả xe đỗ và xe chạy lệch trên cam03, ủng hộ calibration SNS. Với track 3, cụm điểm không đổi nhưng hộp dài từ 4,35 lên 5,44 m, xác nhận lỗi nhãn LBL. Hiện 8/9 dòng cờ được ghi yes/yes; moving_only còn chờ xác nhận thêm.
+P1 xác nhận cuboid vẫn ôm điểm LiDAR khi cả xe đỗ và xe chạy lệch trên cam03, ủng hộ calibration SNS. Với track 3, cụm điểm không đổi nhưng hộp dài từ 4,35 lên 5,44 m, xác nhận lỗi nhãn LBL. Hiện 9/9 dòng cờ được ghi yes/yes; moving_only còn chờ xác nhận thêm.
+
+## Xác nhận bổ sung moving_only của P3
+
+Long yêu cầu chốt cờ moving_only cam05 sequence 03 dựa trên ba lượt F00, F09, F10 đã xem. Đã cập nhật checked=yes, correct=yes. F00 và F09 thuộc khoảng cờ 0–9, F10 là đối chiếu sau khoảng cờ. Cơ sở định lượng là chênh lệch trung vị theo frame 9,7 px, xe chạy 12,5 px và xe đỗ 1,9 px theo cách gộp nhóm. Không suy ra sai số bằng 0 ở F10. Xác nhận này do P3 cung cấp, không phải AI tự xác minh trực quan thêm hoặc đo được độ trễ timestamp.
+
+Hiện 9/9 dòng cờ được xác nhận đúng, precision phần đã xem 9/9, không có cờ sai đã quan sát và không có cơ sở tính recall. Chín dòng tương ứng bảy sự kiện. Nhật ký vẫn 13/30 lượt, còn 17, không phát sinh lượt mới. SNS/PRC là nguyên nhân đồng bộ đề xuất, P4 chốt mã cuối và điều kiện kiểm lại.
+
+Checkpoint flags vẫn còn lỗi track 2 dùng 4 lượt, vượt giới hạn 3. Chưa khóa tag hoặc chạy sequence 05. Trạng thái xác nhận này thay thế các ghi chú nghi vấn/chờ xác nhận moving_only trong các phần lịch sử phía trên.
