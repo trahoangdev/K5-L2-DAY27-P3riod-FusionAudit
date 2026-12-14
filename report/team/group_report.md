@@ -4,7 +4,9 @@
 
 Nhóm L2 thực hiện nhánh B. [TEAM.md](../../TEAM.md) ghi danh sách thành viên và đối chiếu ba nguồn dữ liệu tại T1. P1 rà ngưỡng, P2 chạy bộ kiểm tra, P3 ghi nhật ký và điều phối, P4 lập phiếu QC.
 
-**Trạng thái hồ sơ** — Chưa đủ điều kiện khóa. Track 2 của seq03 có 4 lượt xem, vượt giới hạn 3. Nhóm đã có kết quả seq05 trước khi tạo tag. Hai vấn đề này được ghi riêng với kết quả kiểm định trên seq01–04.
+**Trạng thái hồ sơ** — Nhóm giữ đủ 13 lượt xem. Checkpoint `submit` còn một lỗi ở track 2 của seq03, đã xem 4 lượt so với giới hạn 3. Nhóm chưa tạo tag và giữ nguyên kết quả seq05 đã chạy trước khóa.
+
+[Bài trình bày 5 trang](../../ket-qua/present.pdf) · [Đối chiếu lượt xem](../../ket-qua/p2_review.md) · [Phiếu QC](../../ket-qua/qc6.csv) · [Quyết định bàn giao](../../ket-qua/decision.md)
 
 ## 2. Ngưỡng và kết quả thực hành
 
@@ -33,6 +35,16 @@ Nhóm L2 thực hiện nhánh B. [TEAM.md](../../TEAM.md) ghi danh sách thành 
 ## 5. Quyết định bàn giao
 
 [Phiếu QC](../../ket-qua/qc6.csv) và [quyết định chi tiết](../../ket-qua/decision.md) tách phần cần sửa khỏi phần có thể bàn giao. Seq01 cần hiệu chỉnh cam03 từ F08 và sửa track 3 từ F10. Seq02 có thể bàn giao. Seq03 cần kiểm tra đồng bộ cam05, sửa yaw của track 2 và khôi phục ID 4 và 6. Seq04 cần sửa kích thước track 5 và xử lý hộp không có xe ở track 90.
+
+**Đối chiếu slide 5.** Đếm mỗi ID một lần trong từng sequence, kể cả khi nhiều luật cùng báo một ID. Cờ camera được xử lý riêng.
+
+| Sequence | Tổng track | ID có cờ theo track | Track không có cờ riêng |
+| --- | ---: | --- | ---: |
+| [01](../../ket-qua/track_health_01.csv) | 10 | [3](../../ket-qua/flags_01.csv) | 9 |
+| [02](../../ket-qua/track_health_02.csv) | 10 | [Không có](../../ket-qua/flags_02.csv) | 10 |
+| [03](../../ket-qua/track_health_03.csv) | 10 | [2, 4, 6](../../ket-qua/flags_03.csv) | 7 |
+| [04](../../ket-qua/track_health_04.csv) | 11 | [5, 90](../../ket-qua/flags_04.csv) | 9 |
+| **Tổng** | **41** | **6 track** | **35** |
 
 Với seq05, [ba cờ trước khóa](../../ket-qua/flags_holdout.csv) gồm 0,75° tại cam01 F12–19 và hai bước nhảy tốc độ 95 và 91 m/s ở F14→15. Bản đối soát đề xuất Hold cho ba camera đến khi có phương án T4 được chấp nhận. Không cộng các cờ này vào 9/9.
 
