@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng của nhóm P3riod. Mỗi dòng một lý do lấy từ phân bố track_health_01..04.csv (41 track).
+calib_deg: 0.5          # tiêu chí lô, không đổi (≈ 9 px tại tâm ảnh với fx=fy=1000 px)
+calib_min_frames: 3     # lý do: 11/12 cặp cam×seq sạch có 0 frame vượt 0.5°, chuỗi lỗi thật kéo dài 10–12 frame liên tiếp (seq01 cam03: 12 frame, seq03 cam05: 10 frame); chọn 3 để lọc nhiễu 1–2 frame đơn lẻ
+moving_px: 6.0          # lý do: trên 11/12 cặp cam×seq sạch chênh lệch moving-static có p95=2.78 px, max=4.48 px (seq02 cam03 f1); seq03 cam05 f0–9 đạt 6.28–13.79 px (trung vị 9.7 px) nên 6.0 tách rõ không cờ sai
+moving_speed_ms: 1.0    # lý do: trong track_health_01..04 (41 track), 25 xe đỗ có speed_ms <= 0.75 m/s còn 16 xe chạy >= 6.77 m/s; ngưỡng 1.0 nằm gọn trong khoảng trống 0.75–6.77 m/s
+size_cv: 0.05           # lý do: 38/41 track có size_cv=0.0, 2 track tráo ID ở seq03 chỉ 0.0208–0.0210; duy nhất seq01 track 3 có size_cv=0.1111 (nhảy +25% > 2*0.05=10%)
+yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg=0.0°, duy nhất seq03 track 2 lật 180.0°; ngưỡng 120° tách gọn lật hướng mà không báo giả khi xe đổi làn/rẽ
+v_max_car_ms: 50        # lý do: 16/16 xe chạy bình thường có speed_ms 6.77–13.36 m/s (bước nhảy lớn nhất 14.1 m/s), còn 2 track tráo ID (seq03 track 4 & 6) vọt lên 84.4–84.5 m/s
+no_support_frames: 3    # lý do: 40/41 track thật luôn có >= 336 điểm LiDAR/frame, duy nhất box ma seq04 track 90 có 0 điểm suốt 8 frame liên tiếp (f4–11); chọn 3 để tránh báo giả khi bị che khuất thoáng qua
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]

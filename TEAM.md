@@ -24,9 +24,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: track 4 (lề trái, tốc độ 0.36 m/s, thấy trên cả cam01, cam03, cam05)
+- Xe chạy track: track 8 (làn giữa, tốc độ 10.74 m/s, thấy trên cả cam01, cam03, cam05)
+- Nhân chứng đang bất đồng (nếu có): Không có — ở frame 0 sequence 01, cả 3 nhân chứng đồng ý nhau (điểm LiDAR nằm gọn trong cuboid ~372–376 điểm, hình chiếu cuboid khớp ảnh trên cả cam01/cam03/cam05 với độ lệch 0.34–2.94 px, nhỏ hơn nhiều ngưỡng 9 px ≈ 0.5°).
 
 ## Cá nhân
 
