@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,Sua chieu dai cuboid track 3 (5.44 m ve ~4.35 m) tu frame 10-19; phan camera cam01 (xe do 2.41 px va xe chay 2.01 px) va cac track khac dat Release
+sequence_01,cam03,8,khong,1,0,SNS,Rework,Hieu chinh lai ngoai tham so cam03 tu frame 8-19 (dang lech 1.10 deg tuong duong 18.71-20.53 px) ve <= 0.5 deg (~9 px) va kiem lai residual <= 4 px
+sequence_01,cam05,,khong,1,0,LBL,Rework,Sua chieu dai cuboid track 3 (5.44 m ve ~4.35 m) tu frame 10-19; phan camera cam05 (xe do 2.44 px va xe chay 2.15 px) va cac track khac dat Release
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,3,0,LBL,Rework,Sua goc yaw track 2 (+180 deg) frame 6-9 va tach ID swap track 4-6 tu frame 12-19; phan camera cam01 (xe do 2.19 px va xe chay 1.71 px) dat Release
+sequence_03,cam03,,khong,3,0,LBL,Rework,Sua goc yaw track 2 (+180 deg) frame 6-9 va tach ID swap track 4-6 tu frame 12-19; phan camera cam03 (xe do 2.05 px va xe chay 2.23 px) dat Release
+sequence_03,cam05,,co,3,0,SNS,Rework,Dong bo lai timestamp cam05 toan sequence (f0-9 xe do 1.93 px vs xe chay 12.48 px - gap +10.55 px) ve gap < 6 px va sua ID swap track 4-6 tu frame 12-19
+sequence_04,cam01,,khong,2,0,LBL,Rework,Sua chieu dai track 5 (l=9.50 m ve 3.0-6.0 m) frame 0-19 va xoa box ma track 90 (0 diem LiDAR) frame 4-11; phan camera cam01 (xe do 2.58 px va xe chay 2.09 px) sach
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,2,0,LBL,Rework,Sua chieu dai track 5 (l=9.50 m ve 3.0-6.0 m) frame 0-19 va xoa box ma track 90 (0 diem LiDAR) frame 4-11; phan camera cam05 (xe do 3.08 px va xe chay 2.31 px) sach
+sequence_05,cam01,,chua_kiem,0,0,chua_kiem,Hold,Cho giai nen day27_holdout_seq05.zip va chay fusion_checks_l2.py dung 1 lan sau tag lock-d27
+sequence_05,cam03,,chua_kiem,0,0,chua_kiem,Hold,Cho giai nen day27_holdout_seq05.zip va chay fusion_checks_l2.py dung 1 lan sau tag lock-d27
+sequence_05,cam05,,chua_kiem,0,0,chua_kiem,Hold,Cho giai nen day27_holdout_seq05.zip va chay fusion_checks_l2.py dung 1 lan sau tag lock-d27
