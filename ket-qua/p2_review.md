@@ -1,6 +1,6 @@
 # P2 · Đối soát cờ thực hành
 
-**8/9 cờ đã có kết luận, cả 8 đều đúng theo người kiểm tra.** Cờ `moving_only` còn nghi vấn. Ba dòng về track 4 và 6 cùng mô tả một sự kiện, nên 9 dòng cờ tương ứng 7 sự kiện nghi vấn.
+**Nhóm xác nhận đúng 9/9 cờ trên seq01–04.** Ba dòng về track 4 và 6 cùng mô tả một sự kiện, nên 9 dòng cờ tương ứng 7 sự kiện.
 
 ## Bằng chứng thực tế
 
@@ -10,7 +10,7 @@
 | --- | ---: | ---: | --- |
 | [01](flags_01.csv) | 2 | 2/2 | Dòng 13–14. P1 xác nhận cam03 F10 lệch chung và hộp track 3 ở cam01 F12 dài hơn thân xe. |
 | [02](flags_02.csv) | 0 | Không có cờ | Không tính vào mẫu số precision. |
-| [03](flags_03.csv) | 9 | 4/5 | Dòng 5–8 cho yaw, dòng 9–10 cho cặp ID 4–6. Dòng 2–4 cho cam05 chưa đủ để kết luận. |
+| [03](flags_03.csv) | 9 | 5/5 | Dòng 2–4 cho cam05, dòng 5–8 cho yaw, dòng 9–10 cho cặp ID 4–6. |
 | [04](flags_04.csv) | 2 | 2/2 | Dòng 11–12. P4 xác nhận hộp dài bất thường ở track 5 và hộp không có xe ở track 90. |
 
 ## Vì sao track 6 dùng được lượt của track 4?
@@ -24,7 +24,9 @@ P3 xem cam03 ở F11 và F12, ghi track chính 4 và nêu rõ cả hai xe trong 
 
 Khi ghép chéo, chiều dài, rộng và cao đều khớp. Kết luận LBL cho một sự kiện đổi ID, với hai cờ `implied_speed` và một cờ `id_swap`. Liên kết chỉ tham chiếu lượt đã có. Công cụ không tự ghi kết luận hoặc tăng số lượt.
 
-## Cờ còn chờ ở seq03 cam05
+## Cờ `moving_only` ở seq03 cam05
+
+[P3 xác nhận cờ đúng](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/commit/e94d6a1a1627996f46165e7c29b1efdce095847d) dựa trên ba lượt đã ghi. F00 và F09 là hai đầu đoạn có cờ. F10 dùng để đối chiếu sau đoạn này. Không phát sinh lượt xem mới.
 
 Tại mỗi frame, lấy trung vị độ lệch của xe chạy trừ trung vị độ lệch của xe đỗ. Chỉ cam05 vượt 6 px liên tiếp trong F00–09.
 
@@ -36,7 +38,7 @@ Tại mỗi frame, lấy trung vị độ lệch của xe chạy trừ trung v�
 
 Timestamp của nhãn và detection trùng nhau ở 20/20 frame. Đây là thời gian ghi trong hai tệp, chưa chứng minh hai cảm biến thu đồng thời. Không suy ra độ trễ tuyệt đối từ số pixel.
 
-Long có thể xem lại cam05 F00, F09 và F10 đã ghi, đối chiếu hình chiếu với thân xe ngay trong cùng ảnh. Track 7 lệch lần lượt 18,36 / 9,42 / 6,25 px so với detection gần nhất. Track 3 lệch 1,56 / 0,19 / 1,15 px. Chỉ quan sát xe chạy tiến về trước chưa đủ để xác nhận lỗi. Giữ trống kết luận đến khi có bằng chứng. P4 cần đối chiếu lại phạm vi quyết định Rework toàn chuỗi trong QC6.
+Tại F00, F09 và F10, track 7 lệch lần lượt 18,36 / 9,42 / 6,25 px so với detection gần nhất. Track 3 lệch 1,56 / 0,19 / 1,15 px. Ngưỡng 6 px áp dụng cho chênh lệch giữa hai nhóm xe theo frame. Riêng độ lệch 6,25 px của track 7 ở F10 chưa đủ để kéo dài đoạn có cờ. P4 cần chốt mã nguyên nhân và phạm vi xử lý trong QC6.
 
 ## Kiểm tra từ gốc repo
 
@@ -45,11 +47,11 @@ python scripts/check_reviews.py
 python -m labkit --checkpoint flags
 ```
 
-Lệnh đầu còn báo thiếu kết luận cho `moving_only`. Lệnh sau báo vượt một lượt của track 2. Hai lệnh không thay thế việc đọc nhận xét của người kiểm tra.
+Lệnh đầu xác nhận đủ nhật ký cho 9/9 cờ, precision 9/9. Lệnh sau vẫn báo track 2 của seq03 vượt một lượt.
 
 ## Ghi chú trình bày
 
-**Slide 2 · Kết quả bộ kiểm định.** Bốn sequence cho lần lượt 2, 0, 5 và 2 cờ. Ở seq03, hai track nhảy hơn 8,44 m trong 0,1 giây. Khi ghép chéo, sai lệch lớn nhất còn 0,10 m. Hai ID đã đổi xe. Trong 8 cờ đã có kết luận, cả 8 được xác nhận đúng. Chưa có ví dụ cờ sai. Cờ cam05 chưa đủ bằng chứng nên không đưa vào mẫu số.
+**Slide 2 · Kết quả bộ kiểm định.** Bốn sequence cho lần lượt 2, 0, 5 và 2 cờ. Ở seq03, hai track nhảy hơn 8,44 m trong 0,1 giây. Khi ghép chéo, sai lệch lớn nhất còn 0,10 m. Hai ID đã đổi xe. P3 cũng xác nhận cờ cam05. Precision trên các cờ thực hành là 9/9. Chưa có cơ sở tính recall.
 
 **Slide 4 · Trạng thái kiểm tra độc lập.** Commit `fe17a2f` trên main đã chứa kết quả seq05 trước khi có tag `lock-d27`. Cấu hình trong commit đó bật 6 luật, còn bản nhánh B bật 8. Chưa có căn cứ công nhận kết quả này là phép thử độc lập của nhánh B. Giữ nguyên kết quả đã có và chờ Coach hướng dẫn.
 

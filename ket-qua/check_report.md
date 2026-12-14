@@ -4,12 +4,12 @@
 
 ## 1. Đối chiếu cờ nhánh B trên sequence 01–04
 
-Trong **9 dòng cờ** của nhánh B, 8 dòng có kết luận đúng, 0 dòng có kết luận sai và 1 dòng còn nghi vấn. Precision là 8/8 trên phần đã kết luận. `yaw_flip` là đầu ra của `size_drift`. Đã xem cam05 tại F00, F09 và F10, nhưng chưa có kết luận trực quan về `moving_only`, nên không đưa cờ này vào mẫu số.
+Nhóm xác nhận đúng **9/9 dòng cờ** của nhánh B trên bốn sequence thực hành. Ba dòng về đổi ID cùng mô tả một sự kiện nên tổng cộng có 7 sự kiện. Precision tính theo dòng cờ là 9/9. Chưa đủ dữ liệu để tính recall. `yaw_flip` là đầu ra của `size_drift`.
 
 | Loại cờ | Sequence | Cờ báo | Có kết luận | Đúng | Sai | Precision (đúng/đã kết luận) | Bằng chứng định lượng và giả thuyết cần kiểm tra |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | `calib_step` | `sequence_01` | 1 | 1 | 1 | 0 | 1/1 | `cam03` frame `8–19`, trung vị `1.10 deg` (`~18.7–20.5 px`), lỗi calibration (`SNS`) |
-| `moving_only` | `sequence_03` | 1 | 0 | — | — | — | `cam05` frame `0–9`, `moving-static = 9.7 px` (xe đỗ `1.93 px` vs xe chạy `12.48 px`), nghi lệch đồng bộ, chờ kiểm chứng |
+| `moving_only` | `sequence_03` | 1 | 1 | 1 | 0 | 1/1 | `cam05` F00–09, chênh lệch trung vị theo frame 9,7 px. P3 xác nhận cờ qua F00, F09 và F10. |
 | `size_plausible` | `sequence_04` | 1 | 1 | 1 | 0 | 1/1 | `track 5` (`Car`) frame `0–19`, `l = 9.50 m, w = 1.77 m, h = 1.50 m` vượt ngưỡng `[3.0, 6.0] m` (`LBL`) |
 | `size_drift` | `sequence_01` | 1 | 1 | 1 | 0 | 1/1 | `track 3` frame `10–19`, chiều dài nhảy `+25%` từ `4.35 m` lên `5.44 m` (`size_cv = 0.1111`, `LBL`) |
 | `yaw_flip` *(trong `size_drift`)* | `sequence_03` | 1 | 1 | 1 | 0 | 1/1 | `track 2` frame `6–9`, lật hướng `180.0 deg` (`LBL`) |
@@ -17,7 +17,7 @@ Trong **9 dòng cờ** của nhánh B, 8 dòng có kết luận đúng, 0 dòng 
 | `no_support` | `sequence_04` | 1 | 1 | 1 | 0 | 1/1 | `track 90` frame `4–11`, `0` điểm LiDAR (`< 10 pts`) và không có detection 2D khớp — box ma (`MDL`/`LBL`) |
 | `ground_offset` | 01–04 | 0 | 0 | — | — | — | Không có đáy hộp lệch cùng phía quá 0,30 m trong 3 frame liên tiếp |
 | `id_swap` | 03 | 1 | 1 | 1 | 0 | 1/1 | F11→12, track 4 và 6. Sau khi ghép chéo hai tâm, sai lệch lớn nhất chỉ 0,10 m |
-| **Tổng** | **01–04** | **9** | **8** | **8** | **0** | **8/8** | Cam05 còn nghi vấn. Ba cờ về ID cùng chỉ một sự kiện. |
+| **Tổng** | **01–04** | **9** | **9** | **9** | **0** | **9/9** | 7 sự kiện riêng biệt. |
 
 Hai dòng `implied_speed` và một dòng `id_swap` cùng chỉ tới cặp track 4 và 6 ở F11→12. [Liên kết track 6](review_links.csv) dùng lượt cam03 F12 đã ghi cho track 4 ở dòng 10 của [nhật ký](audit_log.csv). Nhật ký có 13 lượt riêng biệt, gồm 4 lượt cho track 2 seq03, vượt 1 lượt. Xem [bảng đối soát và phân tích cam05](p2_review.md).
 
@@ -64,4 +64,4 @@ Dùng để tách **lệch calibration (`SNS`)** khỏi **lệch đồng bộ th
 
 ## Đối soát nhật ký cập nhật bởi P3
 
-Có 13 lượt thật trong audit_log.csv. review_links.csv liên kết track phụ 6 với ảnh cam03 F12 của track chính 4, không tăng lượt. 8/9 dòng đã xác nhận đúng theo P1, P3 và P4, precision trên phần đã xem là 8/8. Không suy ra recall hoặc độ chính xác toàn bộ dữ liệu. moving_only giữ trống checked/correct, nghi vấn đồng bộ cần xác minh hình chiếu và timestamp. Track 2 vượt giới hạn một lượt, checkpoint flags chưa đạt.
+P3 xác nhận `moving_only` trên cam05 bằng ba lượt đã ghi ở dòng 2–4 của [nhật ký](audit_log.csv). F00 và F09 nằm trong đoạn có cờ, F10 là mốc đối chiếu ngay sau đoạn đó. Nhóm chưa đo trực tiếp độ trễ giữa camera và LiDAR nên nguyên nhân SNS/PRC vẫn là giả thuyết. Tổng số lượt giữ nguyên ở 13/30. Checkpoint `flags` chưa đạt do track 2 của seq03 vượt một lượt.

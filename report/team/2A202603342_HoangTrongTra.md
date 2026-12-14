@@ -21,7 +21,8 @@
 - Bốn bảng `track_health` và [ngưỡng P1 đã rà soát](../../ket-qua/thresholds.yaml) dùng cho lần chạy thực hành. [Cờ seq03](../../ket-qua/flags_03.csv) dòng 4–6 cùng mô tả một lần chuyển frame. Cần tránh đếm ba lần cùng một sự kiện.
 - [Bảng trung vị](../../ket-qua/camera_medians.csv) có 12 dòng số liệu. [Công cụ chọn frame](../../ket-qua/tinh-nang/fusion_triage.py) chỉ dùng số liệu sequence 01–04.
 - [Đối soát 13 lượt và ghi chú slide 2, 4](../../ket-qua/p2_review.md). [Công cụ soát nhật ký](../../scripts/check_reviews.py) kiểm tra các cờ đã đánh dấu và đếm số cờ có dòng nhật ký khớp.
-- Có dùng Codex hỗ trợ lập trình và tổng hợp số liệu. Đã chạy kiểm thử với dữ liệu giả và đối chiếu các bước nhảy với tọa độ từng frame. Tám trong chín cờ đã có kết luận, cả tám đều đúng theo nhật ký. Cờ moving_only của seq03 cam05 còn chờ kiểm chứng. P2 chưa chạy seq05 và đang chờ Coach hướng dẫn về kết quả đã có trên main trước khi khóa tag.
+- P3 xác nhận cờ `moving_only` của seq03 cam05 qua ba lượt F00, F09 và F10 đã ghi. P2 đối chiếu được 9/9 cờ đúng theo nhật ký, tương ứng 7 sự kiện trong 13 lượt. Nhóm chưa đo trực tiếp độ trễ giữa camera và LiDAR.
+- Có dùng Codex hỗ trợ lập trình và tổng hợp số liệu. Đã chạy kiểm thử với dữ liệu giả và đối chiếu các bước nhảy với tọa độ từng frame. P2 chưa chạy seq05 và đang chờ Coach hướng dẫn về track 2 của seq03 vượt một lượt và kết quả seq05 đã có trên main trước khi khóa tag.
 
 ## 4. Exit ticket (3 câu)
 

@@ -1,6 +1,6 @@
 # Chọn frame để kiểm tra trên CVAT · P3riod
 
-Các đề xuất dưới đây dựa trên số đo từ bốn sequence thực hành. Nhóm chưa xác nhận cờ bằng ảnh. Chưa khảo sát các tính năng tương đương ở bản trả phí.
+Các đề xuất dưới đây dựa trên số đo từ bốn sequence thực hành. P1 và P3 đã xác nhận hai cờ camera trong [nhật ký](audit_log.csv). Nhóm chưa khảo sát các tính năng tương đương ở bản trả phí.
 
 ## Ba tính năng kết hợp
 
@@ -31,10 +31,10 @@ Mở [bảng số liệu](camera_medians.csv) nếu cần đối chiếu. Để 
 | 04 | 60 | 0 | 0 |
 | Tổng | 240 | 22 | 2 |
 
-So với duyệt toàn bộ đoạn bị cờ, danh sách ban đầu còn 2/22 ô. Đây là số ứng viên tính từ dữ liệu. Số lượt tiết kiệm thực tế và số lỗi xác nhận được vẫn cần đo với nhật ký của P3. Riêng công cụ dùng 0 lượt ảnh.
+Danh sách ban đầu gồm 2/22 ô thuộc các đoạn có cờ. P1 xem seq01 cam03 F10. P3 xem seq03 cam05 F00, F09 và F10. Bốn lượt này xác nhận hai cờ camera. Nhóm chưa đo được số lượt tiết kiệm khi dùng công cụ. Riêng công cụ dùng 0 lượt ảnh.
 
 ## Giới hạn và kiểm tra
 
 - Công cụ chỉ đề xuất cho cờ camera. Seq04 có hai cờ theo track cần xem riêng. Thiếu một nhóm xe thì không đề xuất frame.
 - Detection 2D mô phỏng có nhiễu. Chọn tâm gần nhất có thể ghép sai xe. Cờ màu trên một frame không đủ kết luận nguyên nhân.
-- Có dùng Codex để viết mã và tổng hợp số liệu. Đã so khớp 12 trung vị theo cặp nhóm với kết quả tính độc lập và kiểm tra 240 ô, gồm 12 ô lệch chung, 10 ô lệch theo chuyển động và 218 ô trong ngưỡng. Cần P1 và P3 đối chiếu kết quả khi xem CVAT.
+- Có dùng Codex để viết mã và tổng hợp số liệu. Đã so khớp 12 trung vị theo cặp nhóm với kết quả tính độc lập và kiểm tra 240 ô, gồm 12 ô lệch chung, 10 ô lệch theo chuyển động và 218 ô trong ngưỡng.
