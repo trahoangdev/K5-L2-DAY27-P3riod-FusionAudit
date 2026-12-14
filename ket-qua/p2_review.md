@@ -4,27 +4,27 @@
 
 ## Bằng chứng thực tế
 
-[Nhật ký của P3](audit_log.csv) ghi 13/30 lượt, còn 17 lượt toàn nhóm. Riêng seq03 đã dùng 9/10 lượt, track 2 đã dùng 4/3 lượt. P3 đã đối chiếu danh sách mở ảnh. Bốn lượt của track 2 đều thuộc cam01 và khác frame. Không có lượt trùng. Bảng dưới dùng số dòng tính cả tiêu đề CSV, thay cho [kế hoạch ban đầu](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/538b40d/ket-qua/p2_review.md).
+[Nhật ký hiện tại](audit_log.csv) có 12 dòng dữ liệu sau khi P3 bỏ F05. [Nhật ký trước điều chỉnh](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/953fd84/ket-qua/audit_log.csv) ghi 13 lượt, gồm 9 ở seq03 và 4 cho track 2. Bảng dưới đếm dòng của tệp hiện tại, với tiêu đề CSV ở dòng 1.
 
-| Sequence | Lượt | Cờ có kết luận | Bằng chứng |
+| Sequence | Số dòng | Cờ có kết luận | Bằng chứng |
 | --- | ---: | ---: | --- |
-| [01](flags_01.csv) | 2 | 2/2 | Dòng 13–14. P1 xác nhận cam03 F10 lệch chung và hộp track 3 ở cam01 F12 dài hơn thân xe. |
+| [01](flags_01.csv) | 2 | 2/2 | Dòng 12–13. P1 xác nhận cam03 F10 lệch chung và hộp track 3 ở cam01 F12 dài hơn thân xe. |
 | [02](flags_02.csv) | 0 | Không có cờ | Không tính vào mẫu số precision. |
-| [03](flags_03.csv) | 9 | 5/5 | Dòng 2–4 cho cam05, dòng 5–8 cho yaw, dòng 9–10 cho cặp ID 4–6. |
-| [04](flags_04.csv) | 2 | 2/2 | Dòng 11–12. P4 xác nhận hộp dài bất thường ở track 5 và hộp không có xe ở track 90. |
+| [03](flags_03.csv) | 8 | 5/5 | Dòng 2–4 cho cam05, dòng 5–7 cho yaw, dòng 8–9 cho cặp ID 4–6. |
+| [04](flags_04.csv) | 2 | 2/2 | Dòng 10–11. P4 xác nhận hộp dài bất thường ở track 5 và hộp không có xe ở track 90. |
 
 ## Đối chiếu giới hạn theo track
 
-P3 xác nhận nguyên văn “cam05: 0,9,10; cam01: 5,6,9,10; cam03: 11,12”. Danh sách khớp 9 dòng của seq03. Theo [quy định lượt xem](../RULES.md), F05 và F10 là hai ảnh đối chiếu riêng dù cùng phục vụ kiểm tra một cờ.
+P3 xác nhận nguyên văn “cam05: 0,9,10; cam01: 5,6,9,10; cam03: 11,12”. Danh sách khớp 9 dòng của seq03 trước điều chỉnh. Theo [quy định lượt xem](../RULES.md), F05 và F10 là hai ảnh đối chiếu riêng dù cùng phục vụ kiểm tra một cờ.
 
 | Dòng nhật ký | cam01, track 2 | Vai trò khi kiểm tra yaw |
 | --- | --- | --- |
-| 5 | F05 | Hướng xe trước khi đổi |
-| 6 | F06 | Bắt đầu đảo 180° |
-| 7 | F09 | Frame cuối còn đảo hướng |
-| 8 | F10 | Hướng trở lại như trước, lượt thứ tư theo thứ tự nhật ký |
+| Đã bỏ (trước đây dòng 5) | F05 | Hướng xe trước khi đổi |
+| 5 | F06 | Bắt đầu đảo 180° |
+| 6 | F09 | Frame cuối còn đảo hướng |
+| 7 | F10 | Hướng trở lại như trước |
 
-Mức 13/30 của nhóm và 9/10 của seq03 không bù được phần vượt 1 lượt của track 2. Theo [quy trình nộp](../SUBMISSION.md), chỉ tạo tag sau khi qua checkpoint `flags`. Bản này chưa đủ điều kiện. Với lần kiểm tra sau, dùng số liệu yaw để định vị hai biên rồi chọn tối đa ba ảnh cho một track.
+Theo [ghi chú của Long](../report/team/audit_adjustments.md), P3 bỏ F05 theo yêu cầu, chưa có xác nhận rằng ảnh này chưa được mở. CSV hiện ghi 3/3 ở track 2, 8/10 ở seq03 và 12/30 toàn nhóm. Theo danh sách mở ảnh đã xác nhận, track 2 vẫn có 4/3 lượt. Cần đối soát F05 với Coach trước khi chốt việc tuân thủ giới hạn.
 
 ## Vì sao track 6 dùng được lượt của track 4?
 
@@ -60,7 +60,7 @@ python scripts/check_reviews.py
 python -m labkit --checkpoint flags
 ```
 
-Hai lệnh đều trả mã 1 vì track 2 của seq03 vượt một lượt. Lệnh đầu còn đối chiếu từng cờ với bằng chứng và ghi nhận precision 9/9. Kết quả phân loại và việc tuân thủ quỹ lượt xem là hai tiêu chí riêng.
+Cả hai lệnh trả mã 0 với CSV sau điều chỉnh. Công cụ đối chiếu được 9/9 cờ đúng. Kiểm tra tự động chỉ đếm các dòng còn trong tệp.
 
 ### Trước khi mở ảnh hoặc chạy holdout
 
@@ -72,7 +72,7 @@ python scripts/check_reviews.py --before-holdout
 ```
 
 - Lệnh đầu nhận ra ảnh đã mở và báo chi phí thêm là 0 lượt. Với ảnh mới, công cụ tính trước cả ba hạn mức. Nếu nhật ký đã có vi phạm, mã thoát vẫn là 1 ngay cả khi xem lại ảnh cũ.
-- Lệnh sau kiểm tra mốc T3, tag cục bộ, các tệp đã khóa và sự hiện diện của `flags_holdout.csv` trong thư mục hoặc lịch sử Git mà máy hiện có. Tại bản đối soát này, T3 chưa đạt, chưa có tag và đã có kết quả trước khóa.
+- Lệnh sau kiểm tra mốc T3, tag cục bộ, các tệp đã khóa và sự hiện diện của `flags_holdout.csv` trong thư mục hoặc lịch sử Git mà máy hiện có. Checkpoint `flags` đạt trên CSV đã chỉnh. Vẫn chưa có tag và đã có kết quả trước khóa nên lệnh trả mã 1.
 - Cả hai lệnh chỉ đọc. Chúng không mở CVAT, chạy bộ phát hiện, sửa nhật ký hay chặn thao tác trực tiếp ở công cụ khác. Cần đối chiếu lịch sử trên máy các thành viên và tag trên GitHub trước khi quyết định chạy.
 
 ## Ghi chú trình bày

@@ -20,9 +20,9 @@
 - Hai luật bổ sung trong [bộ kiểm định](../../scripts/fusion_checks_l2.py) là `ground_offset` và `id_swap`. Các trường hợp thử nằm trong [test_branch_b.py](../../tests/test_branch_b.py).
 - Bốn bảng `track_health` và [ngưỡng P1 đã rà soát](../../ket-qua/thresholds.yaml) dùng cho lần chạy thực hành. [Cờ seq03](../../ket-qua/flags_03.csv) dòng 4–6 cùng mô tả một lần chuyển frame. Cần tránh đếm ba lần cùng một sự kiện.
 - [Bảng trung vị](../../ket-qua/camera_medians.csv) có 12 dòng số liệu. [Công cụ chọn frame](../../ket-qua/tinh-nang/fusion_triage.py) chỉ dùng số liệu sequence 01–04. P2 thêm bảng so sánh F07–08 của seq01 và F09–10 của seq03. Đọc 8 trung vị trên bản cũ cần chọn 4 ô, bản mới hiển thị sẵn. [Slide 6 và kịch bản demo](../../ket-qua/cvat_features.md) ghi rõ cách đo.
-- [Đối soát 13 lượt và ghi chú slide 2, 4](../../ket-qua/p2_review.md). [Công cụ soát nhật ký](../../scripts/check_reviews.py) kiểm tra các cờ đã đánh dấu và đếm số cờ có dòng nhật ký khớp.
-- P3 xác nhận cờ `moving_only` của seq03 cam05 qua ba lượt F00, F09 và F10 đã ghi. P2 đối chiếu được 9/9 cờ đúng theo nhật ký, tương ứng 7 sự kiện trong 13 lượt. Nhóm chưa đo trực tiếp độ trễ giữa camera và LiDAR.
-- Có dùng Codex hỗ trợ lập trình và tổng hợp số liệu. Đã chạy kiểm thử với dữ liệu giả và đối chiếu các bước nhảy với tọa độ từng frame. P2 đối chiếu danh sách của P3 với bốn lượt cam01 F05, F06, F09 và F10 của track 2. Checkpoint `flags` chưa đạt nên P2 chưa tạo `lock-d27`. Nhóm đã có kết quả seq05 ở commit `fe17a2f` trước khi khóa. P2 không chạy lại seq05.
+- [Đối soát lượt xem và ghi chú slide 2, 4](../../ket-qua/p2_review.md). [Công cụ soát nhật ký](../../scripts/check_reviews.py) kiểm tra các cờ đã đánh dấu và đếm số cờ có dòng nhật ký khớp.
+- P3 xác nhận cờ `moving_only` của seq03 cam05 qua ba lượt F00, F09 và F10 đã ghi. P2 đối chiếu được 9/9 cờ đúng theo nhật ký, tương ứng 7 sự kiện. Nhóm chưa đo trực tiếp độ trễ giữa camera và LiDAR.
+- Có dùng Codex hỗ trợ lập trình và tổng hợp số liệu. Đã chạy kiểm thử với dữ liệu giả và đối chiếu các bước nhảy với tọa độ từng frame. P2 đối chiếu danh sách của P3 với bốn lượt cam01 F05, F06, F09 và F10 của track 2. Sau khi P3 bỏ F05, checkpoint `flags` đạt với 12 dòng dữ liệu. [Ghi chú của P3](audit_adjustments.md) giữ lại xác nhận ban đầu để đối soát. P2 chưa tạo `lock-d27`. Nhóm đã có kết quả seq05 ở commit `fe17a2f` trước khi khóa. P2 không chạy lại seq05.
 
 ## 4. Exit ticket (3 câu)
 

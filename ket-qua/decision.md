@@ -1,6 +1,6 @@
 # Quyết định bàn giao · Day 27
 
-> Bản P2 đối soát từ phiếu của P4 tại [9161dfe](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/9161dfe/ket-qua/decision.md). Trên seq01–04, nhóm xác nhận 9/9 dòng cờ, tương ứng 7 sự kiện qua 13 lượt. Seq05 được ghi riêng dưới đây.
+> Bản P2 đối soát từ phiếu của P4 tại [9161dfe](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/9161dfe/ket-qua/decision.md). Trên seq01–04, nhóm xác nhận 9/9 dòng cờ, tương ứng 7 sự kiện. P3 từng xác nhận 13 lượt toàn nhóm. [Nhật ký sau điều chỉnh](p2_review.md) còn 12 dòng dữ liệu. Seq05 được ghi riêng dưới đây.
 
 | Sequence | Đơn vị (camera/track/đoạn) | Quyết định | Con số làm bằng chứng | Điều kiện |
 | --- | --- | --- | --- | --- |
