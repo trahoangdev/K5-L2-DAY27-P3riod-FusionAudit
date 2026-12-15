@@ -1,34 +1,25 @@
-# Tiến độ P3 · cập nhật sau pull ngày 14/12/2026
+# Bàn giao nhật ký P3 cho nhóm
 
-## Đồng bộ Git
+Ngày 15/12/2026, bản trên `main` đã tích hợp nhánh P2 qua [commit e705889](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/commit/e705889). Các mốc `team`, `thresholds`, `flags`, `holdout` và `submit` đều đạt trên bộ tệp hiện tại.
 
-Đã chạy git pull --ff-only trên codex/p3-day27-review, kết quả Already up to date. Đã fetch main và P2. Main hiện tại cac66da, P2 hiện tại 953fd84. Chưa merge các cập nhật mới này vào nhánh P3. Không có tag lock-d27 trên remote tại thời điểm kiểm tra.
+## Số lượt và bằng chứng
 
-## Phần Long đã hoàn tất
+| Phạm vi | Số lượt xác nhận ban đầu | Số dòng sau điều chỉnh |
+| --- | ---: | ---: |
+| Seq01 | 2 | 2 |
+| Seq02 | 0 | 0 |
+| Seq03 | 9 | 8 |
+| Seq04 | 2 | 2 |
+| **Nhóm** | **13** | **12** |
 
-- Nhật ký hiện giữ 12 dòng sau yêu cầu bỏ F05, gồm 2 lượt sequence 01, 8 lượt sequence 03, 2 lượt sequence 04.
-- Track 2 hiện giữ F06, F09, F10. Lịch sử từng xác nhận mở F05 được bảo lưu trong audit_adjustments.md. Số dòng nhật ký sau chỉnh không chứng minh F05 chưa từng được mở.
-- Đã ghi kết quả P1, P3 và P4, xác nhận 9/9 dòng cờ. Ba dòng cờ của cặp track 4–6 là cùng một sự kiện.
-- review_links.csv liên kết track phụ 6 vào ảnh đã ghi, không thêm lượt.
-- Đã cập nhật báo cáo cá nhân, báo cáo nhóm, bằng chứng và PDF 5 slide.
-- moving_only đã chốt đúng theo xác nhận bổ sung của Long. SNS/PRC là nguyên nhân đề xuất, chưa đo trực tiếp độ trễ timestamp.
+P3 bỏ cam01 F05 của track 2 ở seq03. Ba dòng còn lại ghi F06, F09 và F10. [Lịch sử điều chỉnh](audit_adjustments.md) ghi rõ danh sách ban đầu có bốn lượt. Cần đối chiếu với Coach về lượt vượt giới hạn.
 
-## Kết quả kiểm tra tại nhánh P3
+- [Bảng cờ](../../ket-qua/check_report.md) ghi 9/9 cờ đúng trên 7 sự kiện. P3 xác nhận cam05 F00, F09 và đối chiếu F10. Nhóm chưa đo độ trễ trực tiếp.
+- [Liên kết track 6](../../ket-qua/review_links.csv) dùng lại ảnh cam03 F12 của track 4. Ba dòng cờ về cặp ID 4 và 6 thuộc cùng một sự kiện.
+- [Báo cáo nhóm, mục 6](group_report.md) ghi phần cần xác minh về cách dùng AI trên cam05. Chỉ số liệu và xác nhận của người xem được dùng để tính precision.
 
-- check_reviews.py pass, precision phần đã xem 9/9.
-- labkit checkpoint flags pass theo nhật ký sau điều chỉnh.
-- labkit checkpoint submit chưa pass vì nhánh P3 thiếu flags_holdout.csv.
-- Không tính recall khi thiếu nhãn chuẩn.
+## Trạng thái bàn giao
 
-## Cập nhật ở main và P2
+Nhóm giữ nguyên [kết quả seq05](../../ket-qua/flags_holdout.csv) từ `fe17a2f`. Tag `lock-d27` đánh dấu bản tổng hợp sau lần chạy đó. Cả ba camera của seq05 ở trạng thái Hold. Chưa có phép kiểm độc lập cho cấu hình 8 luật.
 
-Main đã có kết quả sequence 05 và slide từ P4. P2 ghi rõ đây là lần chạy trước khóa, không được gọi là T4 hợp lệ sau lock-d27. P2 bổ sung kiểm quỹ, kiểm điều kiện hold-out, so sánh frame kề và demo bonus. Các thay đổi mới này chưa tích hợp vào P3.
-
-## Việc còn lại của Long
-
-1. Bàn giao audit_adjustments.md cho nhóm để thống nhất việc bỏ F05 và điều kiện khóa, tránh diễn giải số dòng mới thành xác nhận không mở F05.
-2. Phối hợp P2/P4 tích hợp kết quả, phân biệt kết quả 05 trước khóa với quy trình hold-out hợp lệ. Không chạy lại 05 hoặc tự tạo tag để hợp thức hóa lịch sử.
-3. Sau khi nhóm thống nhất hồ sơ và quy trình, cập nhật báo cáo nhóm, slide cuối và đối soát checkpoint submit.
-4. Điều phối trình bày và từng thành viên tự nộp LMS.
-
-Script dựng PDF dùng reportlab và font Arial trên Windows. PDF xuất sẵn tại ket-qua/present.pdf.
+[Bộ 5 slide](../../ket-qua/present.pdf) và [demo bổ sung](../../ket-qua/tinh-nang/slide-06.pdf) dùng riêng khi trình bày. Từng thành viên tự nộp URL fork trên LMS và kiểm tra biên nhận của mình.

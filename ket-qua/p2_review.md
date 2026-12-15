@@ -72,13 +72,13 @@ python scripts/check_reviews.py --before-holdout
 ```
 
 - Lệnh đầu nhận ra ảnh đã mở và báo chi phí thêm là 0 lượt. Với ảnh mới, công cụ tính trước cả ba hạn mức. Nếu nhật ký đã có vi phạm, mã thoát vẫn là 1 ngay cả khi xem lại ảnh cũ.
-- Lệnh sau kiểm tra mốc T3, tag cục bộ, các tệp đã khóa và sự hiện diện của `flags_holdout.csv` trong thư mục hoặc lịch sử Git mà máy hiện có. Checkpoint `flags` đạt trên CSV đã chỉnh. Vẫn chưa có tag và đã có kết quả trước khóa nên lệnh trả mã 1.
+- Lệnh sau kiểm tra mốc T3, tag cục bộ, các tệp đã khóa và sự hiện diện của `flags_holdout.csv` trong thư mục hoặc lịch sử Git mà máy hiện có. Checkpoint `flags` đạt trên CSV đã chỉnh. Lệnh vẫn trả mã 1 vì kết quả seq05 đã có trong lịch sử trước khi nhóm gắn tag. Không chạy lại seq05.
 - Cả hai lệnh chỉ đọc. Chúng không mở CVAT, chạy bộ phát hiện, sửa nhật ký hay chặn thao tác trực tiếp ở công cụ khác. Cần đối chiếu lịch sử trên máy các thành viên và tag trên GitHub trước khi quyết định chạy.
 
 ## Ghi chú trình bày
 
-**Slide 2 · Kết quả bộ kiểm định.** Bốn sequence cho lần lượt 2, 0, 5 và 2 cờ. Ở seq03, hai track nhảy hơn 8,44 m trong 0,1 giây. Khi ghép chéo, sai lệch lớn nhất còn 0,10 m. Hai ID đã đổi xe. P3 cũng xác nhận cờ cam05. Precision trên các cờ thực hành là 9/9. Chưa có cơ sở tính recall.
+**Slide 2 · Kết quả bộ kiểm định.** Bốn sequence cho lần lượt 2, 0, 5 và 2 cờ. Ở seq03, hai track nhảy hơn 8,44 m trong 0,1 giây. Khi ghép chéo, sai lệch lớn nhất còn 0,10 m. Hai ID đã đổi xe. P3 cũng xác nhận cờ cam05. Precision trên các cờ thực hành là 9/9. Không có cờ sai trong mẫu. Seq02 cam03 F01 chỉ đạt 4,48 px trong một frame nên dùng làm ví dụ dưới ngưỡng. Chưa có cơ sở tính recall.
 
-**Slide 4 · Trạng thái kiểm tra độc lập.** Commit `fe17a2f` trên main đã chứa kết quả seq05 trước khi có tag `lock-d27`. Cấu hình trong commit đó bật 6 luật, còn bản nhánh B bật 8. Chưa có căn cứ công nhận kết quả này là phép thử độc lập của nhánh B. Giữ nguyên kết quả đầu tiên. Không chạy lại hoặc gắn tag hồi tố.
+**Slide 4 · Trạng thái kiểm tra độc lập.** Commit `fe17a2f` trên main đã chứa kết quả seq05 trước khi có tag `lock-d27`. Cấu hình trong commit đó bật 6 luật, còn bản nhánh B bật 8. Chưa có căn cứ công nhận kết quả này là phép thử độc lập của nhánh B. Tag `lock-d27` đánh dấu bản tổng hợp ngày 15/12/2026 sau lần chạy này. Nhóm giữ kết quả đầu tiên và không chạy lại.
 
 **Demo tùy chọn.** Chạy [công cụ chọn frame](cvat_features.md). So seq01 cam03 F08 với seq03 cam05 F03. Bộ lọc chọn 2 ô khởi đầu từ 22 ô có cờ camera. Đây là số ô đề xuất, chưa đo mức tiết kiệm lượt xem thực tế.

@@ -4,7 +4,9 @@
 
 Nhóm L2 thực hiện nhánh B. [TEAM.md](../../TEAM.md) ghi danh sách thành viên và đối chiếu ba nguồn dữ liệu tại T1. P1 rà ngưỡng, P2 chạy bộ kiểm tra, P3 ghi nhật ký và điều phối, P4 lập phiếu QC.
 
-**Trạng thái bản P2 để nhóm rà soát** — `flags`, `holdout` và `submit` đều đạt khi kiểm tra 12 dòng nhật ký. [P3 đã bỏ F05](audit_adjustments.md) dù trước đó xác nhận đã mở ảnh này. Nhóm cần đối soát mức 4/3 lượt thực tế theo xác nhận ban đầu. Nhóm chưa tạo `lock-d27` và giữ nguyên kết quả seq05 đã chạy trước khóa.
+**Kết quả trên main ngày 15/12/2026.** Nhóm đã tích hợp nhánh P2 tại [e705889](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/commit/e705889). Cả 5 checkpoint của labkit đạt với 12 dòng trong nhật ký. Nhóm tái tạo được 41 dòng sức khỏe track và 9 cờ của seq01–04. Cả 16 kiểm thử tự động đều đạt.
+
+**Hai giới hạn khi chấm bài.** P3 từng xác nhận mở 4 ảnh cho track 2, vượt 1 lượt dù [CSV đã bỏ F05](audit_adjustments.md). Nhóm gắn `lock-d27` cho bản tổng hợp sau khi đã chạy seq05. Mốc này không đáp ứng yêu cầu khóa ngưỡng trước T4.
 
 [Bài trình bày 5 trang](../../ket-qua/present.pdf) · [Đối chiếu lượt xem](../../ket-qua/p2_review.md) · [Phiếu QC](../../ket-qua/qc6.csv) · [Quyết định bàn giao](../../ket-qua/decision.md)
 
@@ -34,7 +36,7 @@ Nhóm L2 thực hiện nhánh B. [TEAM.md](../../TEAM.md) ghi danh sách thành 
 
 ## 5. Quyết định bàn giao
 
-[Phiếu QC](../../ket-qua/qc6.csv) và [quyết định chi tiết](../../ket-qua/decision.md) tách phần cần sửa khỏi phần có thể bàn giao. Seq01 cần hiệu chỉnh cam03 từ F08 và sửa track 3 từ F10. Seq02 có thể bàn giao. Seq03 cần kiểm tra đồng bộ cam05, sửa yaw của track 2 và khôi phục ID 4 và 6. Seq04 cần sửa kích thước track 5 và xử lý hộp không có xe ở track 90.
+[Phiếu QC](../../ket-qua/qc6.csv) và [quyết định chi tiết](../../ket-qua/decision.md) tách phần cần sửa khỏi phần có thể bàn giao. Seq01 cần hiệu chỉnh cam03 từ F08 và sửa track 3 từ F10. Seq02 có thể bàn giao. Ở seq03, cam05 có cờ từ F00 đến F09. Cần xử lý đoạn này và kiểm tra lại cả 20 frame, sửa yaw của track 2 ở F06–09 và khôi phục ID 4 và 6 từ F12. Seq04 cần sửa kích thước track 5 và xử lý hộp không có xe ở track 90.
 
 **Đối chiếu slide 5.** Đếm mỗi ID một lần trong từng sequence, kể cả khi nhiều luật cùng báo một ID. Cờ camera được xử lý riêng.
 
@@ -46,8 +48,10 @@ Nhóm L2 thực hiện nhánh B. [TEAM.md](../../TEAM.md) ghi danh sách thành 
 | [04](../../ket-qua/track_health_04.csv) | 11 | [5, 90](../../ket-qua/flags_04.csv) | 9 |
 | **Tổng** | **41** | **6 track** | **35** |
 
-Với seq05, [ba cờ trước khóa](../../ket-qua/flags_holdout.csv) gồm 0,75° tại cam01 F12–19 và hai bước nhảy tốc độ 95 và 91 m/s ở F14→15. Bản đối soát đề xuất Hold cho ba camera đến khi có phương án T4 được chấp nhận. Không cộng các cờ này vào 9/9.
+Với seq05, [ba cờ trước khóa](../../ket-qua/flags_holdout.csv) gồm 0,75° tại cam01 F12–19 và hai bước nhảy tốc độ 95 và 91 m/s ở F14→15. Nhóm giữ trạng thái Hold cho ba camera đến khi có phương án T4 được chấp nhận. Không cộng các cờ này vào 9/9.
 
 ## 6. Công cụ và kiểm chứng
 
 [Công cụ chọn frame](../../ket-qua/cvat_features.md) đề xuất 2 ô trong 22 ô camera × frame có cờ. Khi đọc 8 trung vị ở hai mốc, bản cũ cần chọn 4 ô, bản mới hiển thị sẵn cả 8 giá trị. [Slide 6 bổ sung](../../ket-qua/tinh-nang/slide-06.pdf) trình bày phép đo này. Chưa đo số lượt xem ảnh CVAT tiết kiệm được. Nhóm dùng Codex hỗ trợ mã và tổng hợp số liệu, kiểm tra bằng dữ liệu giả, đối chiếu tọa độ và nhật ký do người xem CVAT cung cấp.
+
+**Phạm vi sử dụng AI cần đối chiếu.** [Ghi chú trước đây của P3](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/c5fcbc4/report/team/group_report.md#L39) có nhắc đến việc AI mở lại cam05 F00 và F09. Nhóm chưa xác minh liệu có ảnh nào được đưa vào AI. P3 cần làm rõ thao tác này theo [quy định](../../RULES.md). Kết luận về cờ `moving_only` dựa trên xác nhận của P3 và số đo, không tính thêm lượt xác minh của AI.

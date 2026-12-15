@@ -58,7 +58,7 @@ Dùng để tách **lệch calibration (`SNS`)** khỏi **lệch đồng bộ th
 ## 4. Tóm tắt phân biệt đồng bộ và calibration
 
 - **Dấu hiệu calibration (`SNS`):** trên `sequence_01`, `cam03` từ frame `8–19`, xe đỗ lệch trung vị **`18.71 px`** và xe chạy lệch trung vị **`20.53 px`** (chênh lệch giữa hai nhóm `+1,82 px`). Góc quy đổi 1,10° lấy từ trung vị độ lệch của toàn bộ xe theo từng frame. Cả hai nhóm đều lệch lớn, nghi thay đổi ngoại tham số từ F08.
-- **Nghi lệch đồng bộ thời gian (`SNS`/`PRC`):** trên `sequence_03`, `cam05` đoạn frame `0–9`, xe đỗ có độ lệch trung vị **`1.93 px`**, trong khi xe chạy lệch trung vị **`12.48 px`** (chênh lệch **`+10.55 px`**; toàn sequence `0–19` là `2.08 px` vs `9.59 px`, chênh `+7.51 px`). Trung vị theo frame của chênh lệch chạy trừ đỗ là 9,7 px. Hai cách gộp mẫu khác nhau nên số này khác 10,55 px. Chênh lệch gợi ý kiểm tra timestamp giữa `cam05` và LiDAR.
+- **Nghi lệch đồng bộ thời gian (`SNS`/`PRC`):** trên `sequence_03`, `cam05` đoạn frame `0–9`, xe đỗ có độ lệch trung vị **`1.93 px`**, trong khi xe chạy lệch trung vị **`12.48 px`** (chênh lệch **`+10.55 px`**; toàn sequence `0–19` là `2.08 px` vs `9.59 px`, chênh `+7.51 px`). Trung vị theo frame của chênh lệch chạy trừ đỗ là 9,7 px. Hai cách gộp mẫu khác nhau nên số này khác 10,55 px. Cờ chỉ bao phủ F00–09. Chênh lệch gộp ở F10–19 là 2,85 px. Sau khi xử lý đồng bộ ở đoạn có cờ, cần kiểm lại cả 20 frame vì việc chỉnh mốc thời gian có thể ảnh hưởng các frame lân cận.
 
 *(Nhánh thực hiện của nhóm là Nhánh B; không áp dụng mục recall của Nhánh C.)*
 
@@ -68,4 +68,4 @@ P3 xác nhận `moving_only` trên cam05 bằng ba lượt đã ghi ở dòng 2�
 
 ## Phạm vi của kết quả seq05
 
-Ba dòng trong [kết quả gốc](flags_holdout.csv) xuất hiện ở commit `fe17a2f`, trước khi có tag. [Cấu hình của lần chạy đó](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/fe17a2f/ket-qua/thresholds.yaml) bật 6 luật. Các cột `checked` và `correct` đều để trống. Nhóm giữ nguyên tệp và loại ba dòng này khỏi mẫu số precision. Chưa có phép đo độc lập cho cấu hình 8 luật.
+Ba dòng trong [kết quả gốc](flags_holdout.csv) xuất hiện ở commit `fe17a2f`, trước khi có tag. [Cấu hình của lần chạy đó](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/fe17a2f/ket-qua/thresholds.yaml) bật 6 luật. Các cột `checked` và `correct` đều để trống. Nhóm giữ nguyên tệp và loại ba dòng này khỏi mẫu số precision. Chưa có phép đo độc lập cho cấu hình 8 luật. Tag `lock-d27` ghi nhận bản tổng hợp ngày 15/12/2026 sau lần chạy seq05. Ba camera giữ trạng thái Hold theo [phiếu QC](qc6.csv).
