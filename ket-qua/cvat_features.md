@@ -2,15 +2,53 @@
 
 Các đề xuất dưới đây dựa trên số đo từ bốn sequence thực hành. P1 và P3 đã xác nhận hai cờ camera trong [nhật ký](audit_log.csv). Nhóm chưa khảo sát các tính năng tương đương ở bản trả phí.
 
-## Ba tính năng kết hợp
+## Ba thẻ tính năng cho người duyệt job 3D
 
-| Tính năng | Căn cứ | Thao tác mong muốn |
+Nhóm dùng CVAT local 2.85.0 để đối chiếu cuboid với ảnh ngữ cảnh. Các mô tả dưới đây giới hạn ở thao tác nhóm đã dùng trên job 3D. Mức độ của từng thẻ theo [hướng dẫn nâng cao](../ngay-27/nang-cao-cvat.md).
+
+### Thẻ 1. Tìm frame bắt đầu lệch hiệu chuẩn
+
+| Mục | Nội dung |
+| --- | --- |
+| Nguồn và họ lỗi | [Seq01, cam03](flags_01.csv), nghi lỗi hiệu chuẩn. Từ F08 đến F19, 12/20 frame liên tiếp vượt 0,5°. |
+| Khó khăn | Xem riêng F08 không cho biết sai lệch bắt đầu từ lúc nào. Người duyệt cần so F07 và F08 trên cùng camera. |
+| CVAT hiện có | Trên job 3D, người duyệt chọn frame và đối chiếu hình chiếu cuboid với ảnh camera. |
+| Còn thiếu | Nhóm phải tổng hợp độ lệch của cả 20 frame bên ngoài job để tìm điểm bắt đầu và độ dài của đoạn lỗi. |
+| Hành vi mong muốn | Khi chọn cam03, người duyệt thấy một hàng 20 ô. CVAT đánh dấu F08–19 và đặt F07 cạnh F08 để so sánh. |
+| Mức độ | ⭐ Khởi động, đèn tín hiệu camera. |
+
+### Thẻ 2. So sánh xe đỗ và xe chạy
+
+| Mục | Nội dung |
+| --- | --- |
+| Nguồn và họ lỗi | [Seq03, cam05](flags_03.csv), nghi lệch đồng bộ. Tại F03, trung vị xe đỗ là 1,71 px và xe chạy là 15,50 px. |
+| Khó khăn | Một xe chạy lệch khỏi vị trí dự kiến chưa đủ để kết luận cả camera sai hiệu chuẩn. |
+| CVAT hiện có | Người duyệt có thể theo dõi từng track qua các frame và so vị trí hộp với thân xe. |
+| Còn thiếu | Nhóm phải tách xe theo vận tốc và tính hai trung vị cùng cỡ mẫu bên ngoài CVAT. |
+| Hành vi mong muốn | Khi chọn một ô, người duyệt thấy hai trung vị, số mẫu và chênh lệch. Nếu chỉ xe chạy lệch nhiều, CVAT gợi ý kiểm tra đồng bộ. Nếu thiếu một nhóm, CVAT báo thiếu đối chứng. |
+| Mức độ | ⭐⭐ Vững, so sánh xe đỗ và xe chạy. |
+
+### Thẻ 3. Chọn frame và track để kiểm tra trước
+
+| Mục | Nội dung |
+| --- | --- |
+| Nguồn và họ lỗi | Hai đoạn nghi hiệu chuẩn và đồng bộ chiếm 22/240 ô camera × frame của seq01–04. |
+| Khó khăn | Nhiều frame liền nhau có cùng dấu hiệu. Người duyệt cần chọn điểm bắt đầu trong quỹ 30 lượt của nhóm. |
+| CVAT hiện có | Khi đã biết frame và ID, người duyệt có thể tìm xe trong job và đối chiếu với các xe xung quanh. |
+| Còn thiếu | Trong quy trình của nhóm, người duyệt phải đọc CSV rồi tự chọn frame và track đại diện cho từng đoạn có cờ. |
+| Hành vi mong muốn | Khi mở danh sách cờ, người duyệt thấy một gợi ý cho từng đoạn đủ hai nhóm xe. Người duyệt quyết định có mở ảnh hay không và ghi lượt thật vào nhật ký. |
+| Mức độ | ⭐⭐ Vững, chọn lượt xem ưu tiên. |
+
+## Bản chạy thử kết hợp cả ba thẻ
+
+[Chương trình](tinh-nang/fusion_triage.py) tạo trang HTML độc lập. Trang hiển thị lưới theo camera, hai trung vị và các điểm nên xem trước. Chương trình không tự mở job, sửa nhãn hay ghi nhật ký.
+
+Với mỗi đoạn, chương trình chọn frame có tỷ lệ giữa độ lệch và ngưỡng cao nhất. Khi nghi hiệu chuẩn, chương trình xét trung vị của tất cả xe và chọn xe đỗ gần trung vị nhóm xe đỗ nhất. Khi nghi đồng bộ, chương trình xét chênh lệch chạy trừ đỗ và chọn xe chạy gần trung vị nhóm xe chạy nhất.
+
+| Đoạn có cờ | Gợi ý của chương trình | Lượt thực tế trong [nhật ký](audit_log.csv) |
 | --- | --- | --- |
-| Bản đồ độ lệch theo camera | Seq01 cam03 có 12/20 frame liên tiếp vượt 0,5° từ F08. | Khi xem danh sách job, người kiểm tra có thể tìm ngay điểm đổi trạng thái trên lưới thời gian, trước khi mở ảnh. |
-| So sánh xe đỗ với xe chạy | Seq03 cam05 F03 có trung vị 1,71 px và 15,50 px. Chỉ nhìn một hộp khó tách hai giả thuyết. | Chọn ô để đọc hai trung vị và cỡ mẫu. Đánh dấu nhóm chạy lệch nhiều để ưu tiên kiểm tra đồng bộ. |
-| Chọn frame đại diện | Hai cờ camera bao phủ 22 ô trong tổng số 240 ô. Nhiều frame liền nhau cùng vượt ngưỡng. | Đề xuất một frame và track cho mỗi đoạn có đủ hai nhóm xe. Người kiểm tra quyết định có cần kiểm tra thêm hai đầu đoạn hay không. |
-
-CVAT dùng để đối chiếu cuboid và ảnh. Phần bổ sung tách riêng việc so sánh nhiều frame, tính trung vị theo vận tốc và chọn điểm bắt đầu kiểm tra. Chương trình chạy độc lập, không ghi annotation hoặc tự mở job.
+| Seq01 cam03 F08–19 | F08, track 4 | P1 xem F10, track 4. |
+| Seq03 cam05 F00–09 | F03, track 7 | P3 xem F00, F09 và F10, track 7. F10 dùng để đối chứng. |
 
 ## Chạy từ gốc repo
 
@@ -57,7 +95,7 @@ Chênh lệch được tính trước khi làm tròn hai trung vị. Nếu thi�
 | 04 | 60 | 0 | 0 |
 | Tổng | 240 | 22 | 2 |
 
-Danh sách ban đầu gồm 2/22 ô thuộc các đoạn có cờ. P1 xem seq01 cam03 F10. P3 xem seq03 cam05 F00, F09 và F10. Bốn lượt này xác nhận hai cờ camera. Nhóm chưa đo được số lượt tiết kiệm khi dùng công cụ. Riêng công cụ dùng 0 lượt ảnh.
+Công cụ đề xuất 2 trong 22 ô có cờ và tự mở 0 ảnh. Nhóm đã dùng 4 lượt CVAT để xác minh hai cờ camera. Chưa có phép đo số lượt mở ảnh tiết kiệm được.
 
 ## Giới hạn và kiểm tra
 

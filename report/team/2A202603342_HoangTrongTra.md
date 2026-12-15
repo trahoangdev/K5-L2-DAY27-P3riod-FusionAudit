@@ -10,9 +10,14 @@
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
 - Đề xuất giữ `moving_speed_ms = 1,0` m/s. Trong 41 track thực hành, 25 track có vận tốc trung vị tối đa 0,75 m/s, 16 track còn lại đạt ít nhất 6,77 m/s.
-- Sequence 02 trên máy P2 có 0 cờ. Với sequence 03, P2 đối chiếu số liệu với quan sát của P3 ở cam03 F11–12. P3 ghi nhận cả hai ID đổi xe và P4 xác nhận cùng kết luận. P2 dùng lại bằng chứng này cho track 6, không mở thêm ảnh.
+- **Kiểm tra trên máy P2.** [Seq02](../../ket-qua/flags_02.csv) có 0 cờ với 8 luật. Trên cam03 tại F01, xe đỗ lệch trung vị 1,13 px và xe chạy 5,61 px. Chênh lệch 4,48 px thấp hơn ngưỡng 6 px. Tôi kiểm tra số liệu và dữ liệu nhập CVAT, không mở ảnh để xác nhận cờ trên seq02.
+- **Cờ đối soát cùng P3.** Trên seq03 cam03, P3 xem F11 và F12, ghi nhận hai xe đổi ID. Tôi đối chiếu tọa độ và kết luận cờ `implied_speed` của track 6 là đúng. P4 xác nhận cùng kết luận.
 - Vận tốc trung vị của track 4 và 6 chỉ 0,55 và 0,45 m/s. Tại F11→12, vận tốc tức thời lại đạt 84,46 và 84,44 m/s. Sau khi ghép chéo, hai tâm chỉ cách vị trí cũ 0,099 và 0,061 m, cả ba kích thước đều khớp. Vì vậy kết luận là đổi ID (LBL).
 - Để phân biệt hai lỗi, so nhóm đỗ và nhóm chạy trong cùng frame. Ở seq01 cam03 F08, hai trung vị lần lượt là 19,09 và 22,17 px, nghi hiệu chuẩn. Ở seq03 cam05 F03, hai giá trị là 1,71 và 15,50 px, nghi lệch thời gian.
+
+### Một lần đổi ý khi thấy số liệu mới
+
+Trong [kế hoạch ban đầu](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/538b40d/ket-qua/p2_review.md), tôi đề xuất kiểm tra track 6 tại F12 trên cam01 của seq03. Khi đọc [nhật ký](../../ket-qua/audit_log.csv), tôi thấy P3 đã đối chiếu cả hai xe trên cam03 ở F11 và F12. Khoảng cách sau khi ghép chéo đều dưới 0,10 m. Tôi chuyển sang [dùng chung bằng chứng F12](../../ket-qua/review_links.csv) cho track 4 và 6. Nhóm tính một sự kiện đổi ID cho ba dòng cờ và không mở thêm ảnh.
 
 ## 3. Bằng chứng
 

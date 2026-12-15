@@ -10,9 +10,20 @@ Nhóm giữ ngưỡng `yaw_jump_deg` ở 120°. Trong sequence 03, track 2 nhả
 
 Ưu tiên cam05 frame 0, track 7 và xe đỗ 3. Trong frame 0–9, trung vị độ lệch xe chạy là 12,5 px, xe đỗ 1,9 px. Xe chạy lệch nhiều hơn xe đỗ gợi ý sai đồng bộ. Sau frame 9 vẫn có thể còn sai số dưới ngưỡng của luật.
 
-Trên Job 17, Track 2 ở cam01 đảo đầu tại frame 6, giữ đến 9 rồi đổi lại tại 10. Track 4 và 6 đổi ID cho nhau tại frame 12. Hai quan sát ủng hộ lỗi nhãn LBL, cần sửa hướng và tính liên tục của ID rồi kiểm lại.
+Trên Job 17 của seq03, P3 xác nhận cờ `yaw_flip` của track 2 ở cam01 là đúng. Hướng cuboid đảo 180° tại F06, giữ đến F09 và trở lại ở F10. Track 4 và 6 đổi ID cho nhau tại frame 12. Hai quan sát ủng hộ lỗi nhãn LBL, cần sửa hướng và tính liên tục của ID rồi kiểm lại.
 
-Track 7 dịch về trước xuyên suốt frame, trong khi xe đỗ track 3 giữ nguyên. Chỉ quan sát chuyển động chưa đủ kết luận lệch đồng bộ. Nhóm đối chiếu thêm số liệu chiếu tại F00, F09 và F10.
+### Một lần đổi ý khi thấy số liệu mới
+
+[Ban đầu](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/blob/2ef895d/report/team/2A202604066_DoTuanLong.md), P3 để trống kết luận cho `moving_only` trên seq03 cam05. Việc track 7 tiến về trước còn track 3 đứng yên cũng có thể là chuyển động bình thường. Khi đối chiếu ba frame đã xem, P3 so sánh độ lệch giữa hai nhóm xe thay vì chỉ xét hướng chuyển động.
+
+| Frame | Trung vị xe đỗ | Trung vị xe chạy | Chênh lệch chạy trừ đỗ |
+| --- | ---: | ---: | ---: |
+| F09 | 1,74 px | 9,42 px | 7,67 px |
+| F10 | 2,17 px | 6,25 px | 4,09 px |
+
+Chênh lệch tính trước khi làm tròn từng trung vị. [Bảng đối soát](../../ket-qua/p2_review.md) cho thấy cả 10 frame F00–09 đều vượt 6 px, còn F10–19 có 0/10 frame vượt ngưỡng. P3 [chốt cờ đúng](https://github.com/trahoangdev/K5-L2-DAY27-P3riod-FusionAudit/commit/e94d6a1) trên đoạn F00–09 và giữ F10 làm mốc đối chứng. Nhóm chưa đo trực tiếp độ trễ.
+
+**Phân biệt hai nguyên nhân.** Ở seq01 cam03 F08–19, cả xe đỗ và xe chạy đều lệch lớn, lần lượt 18,71 và 20,53 px. Đây là dấu hiệu nghiêng về lỗi hiệu chuẩn. Ở seq03 cam05 F00–09, xe đỗ vẫn gần vị trí dự kiến trong khi xe chạy lệch nhiều, nên ưu tiên kiểm tra đồng bộ.
 
 ## 3. Bằng chứng
 
